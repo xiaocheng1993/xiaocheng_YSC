@@ -1,7 +1,7 @@
 {
-  "version": "5ef447d8",
-  "generated_at": 1797496174211,
-  "fingerprint": "5ef447d83d83e02a4d39b6acd67aa4153ff1be05a8268fc96547cdd3d6ab32a0",
+  "version": "943bd9e3",
+  "generated_at": 1797547194673,
+  "fingerprint": "943bd9e301eb657ab3d76977e71879478b590a9ed2460f5fe6e413b768a1f370",
   "quality": [
     "flac24bit",
     "flac"
@@ -19,27 +19,27 @@
       "version": "1.0.1",
       "md5": "36d89e3995490fa4c4f9bf6d937280a7",
       "sha256": "05631b29ff18a4b8688b4464abf0f38952474cd4d8d6c4149c365b0190c7fd28",
-      "lossless_ok": true,
-      "bestQuality": "flac24bit",
-      "rejectReason": "",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "rejectReason": "无损探测失败: flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response",
       "attribution": "@author lx-music / @homepage https://github.com/lyswhut/lx-music-desktop",
       "url": "https://raw.githubusercontent.com/wangxanshen/lx-music-source/main/gdstudio-source.js",
-      "probeNote": "flac24bit:err:This operation was aborted | flac24bit:ext:flac m801.music.126.net",
+      "probeNote": "flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response",
       "author": "lx-music"
     },
     {
       "id": "fish",
       "name": "fish_music",
-      "version": "",
-      "md5": "",
-      "sha256": "",
+      "version": "1.10.0",
+      "md5": "9dddc9c2cf2c8e35b2387948348886dc",
+      "sha256": "33c2a263934bf915f091f5c8d0ec5439e3a40b6274727f41f76bb5b806ec271b",
       "lossless_ok": false,
       "bestQuality": "",
-      "rejectReason": "拉取失败: This operation was aborted",
+      "rejectReason": "无损探测失败: flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing",
       "attribution": "by 大鱼吃小鱼",
       "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/fish/latest.js",
-      "probeNote": "",
-      "author": ""
+      "probeNote": "flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing",
+      "author": "大鱼吃小鱼"
     },
     {
       "id": "molan",
@@ -51,7 +51,7 @@
       "bestQuality": "",
       "rejectReason": "无损探测失败: flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
       "attribution": "by 墨澜",
-      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/molan/latest.js",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/molan/latest.js",
       "probeNote": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
       "author": "白姬9527(2449067834)"
     },
@@ -147,7 +147,7 @@
       "sha256": "",
       "lossless_ok": false,
       "bestQuality": "",
-      "rejectReason": "拉取失败: fetch failed",
+      "rejectReason": "拉取失败: HTTP 404",
       "attribution": "Huibq/keep-alive",
       "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/huibq/latest.js",
       "probeNote": "",

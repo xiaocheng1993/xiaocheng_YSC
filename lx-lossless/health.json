@@ -1,19 +1,19 @@
 {
-  "checked_at": 1797496174218,
-  "fingerprint": "5ef447d83d83e02a4d39b6acd67aa4153ff1be05a8268fc96547cdd3d6ab32a0",
+  "checked_at": 1797547194674,
+  "fingerprint": "943bd9e301eb657ab3d76977e71879478b590a9ed2460f5fe6e413b768a1f370",
   "changed": true,
   "results": [
     {
       "id": "gdstudio",
-      "lossless_ok": true,
-      "bestQuality": "flac24bit",
-      "note": "flac24bit:err:This operation was aborted | flac24bit:ext:flac m801.music.126.net"
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response"
     },
     {
       "id": "fish",
       "lossless_ok": false,
       "bestQuality": "",
-      "note": "拉取失败: This operation was aborted"
+      "note": "flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing"
     },
     {
       "id": "molan",
@@ -61,7 +61,7 @@
       "id": "huibq",
       "lossless_ok": false,
       "bestQuality": "",
-      "note": "拉取失败: fetch failed"
+      "note": "拉取失败: HTTP 404"
     },
     {
       "id": "changqing",
