@@ -1,0 +1,229 @@
+const crypto = require('crypto')
+
+const md5 = s => crypto.createHash('md5').update(s).digest('hex')
+const sha256 = s => crypto.createHash('sha256').update(s).digest('hex')
+
+function transform(code) {
+  return String(code)
+    .replace(/globalThis\s*\.\s*lx/g, '__lx')
+    .replace(/globalThis\s*\[\s*['"]lx['"]\s*\]/g, '__lx')
+}
+
+// 生成用户唯一需要导入的 lossless.js：静态内联通过探测的成员，不依赖运行时 eval。
+function buildLoader(cfg, manifest, approved) {
+  const owner = cfg.repo.owner
+  const repo = cfg.repo.name
+  const sub = cfg.repo.path ? cfg.repo.path.replace(/^\/+|\/+$/g, '') + '/' : ''
+  const urls = [
+    `https://raw.githubusercontent.com/${owner}/${repo}/main/${sub}manifest.json`,
+    `https://fastly.jsdelivr.net/gh/${owner}/${repo}@main/${sub}manifest.json`,
+    `https://gcore.jsdelivr.net/gh/${owner}/${repo}@main/${sub}manifest.json`,
+    `https://ghproxy.net/https://raw.githubusercontent.com/${owner}/${repo}/main/${sub}manifest.json`
+  ]
+
+  const memberBlocks = approved.map(m => `
+  // ===== member: ${m.id} (${m.name}) =====
+  ;(function () {
+    var __lx = __mkLx(${JSON.stringify(m.id)})
+${transform(m.code)}
+  })()
+  // ===== end member: ${m.id} =====
+`).join('\n')
+
+  const embedded = {
+    generated_at: manifest.generated_at,
+    version: manifest.version,
+    members: approved.map(m => ({
+      id: m.id, name: m.name, version: m.version, md5: m.md5,
+      lossless_ok: m.lossless_ok, bestQuality: m.bestQuality, code: m.code
+    }))
+  }
+
+  return `/*!
+ * @name 无损聚合音源
+ * @description 自校验 / 无损优先 / 自动更新（社区公益源，仅学习研究）
+ * @version ${manifest.version}
+ * @author WorkBuddy
+ * @homepage https://github.com/${owner}/${repo}
+ */
+;(function () {
+  var lx = globalThis.lx
+  var E = lx.EVENT_NAMES
+  var request = lx.request
+  var on = lx.on
+  var send = lx.send
+  var U = lx.utils || {}
+  var ENV = lx.env
+  var VER = lx.version
+
+  var MANIFEST_URLS = ${JSON.stringify(urls, null, 2)}
+  var EMBEDDED = ${JSON.stringify(embedded, null, 2)}
+
+  var handlers = {}
+  var inited = {}
+  var active = []
+  var alertSent = false
+
+  function __mkLx(id) {
+    return {
+      EVENT_NAMES: E,
+      request: request,
+      on: function (name, handler) { if (name === E.request) handlers[id] = handler },
+      send: function (name, data) { if (name === E.inited) inited[id] = (data && data.sources) || {} },
+      utils: U,
+      env: ENV,
+      version: VER
+    }
+  }
+
+${memberBlocks}
+
+  function md5(s) {
+    if (!U.crypto || typeof U.crypto.md5 !== 'function') return null
+    try { return U.crypto.md5(s) } catch (e) { return null }
+  }
+
+  function selfCheck() {
+    for (var i = 0; i < EMBEDDED.members.length; i++) {
+      var m = EMBEDDED.members[i]
+      var h = m.code ? md5(m.code) : null
+      if (h && h !== m.md5) return false
+    }
+    return true
+  }
+
+  function registerSources() {
+    var sources = {}
+    var platforms = ['wy', 'kw', 'tx', 'kg', 'mg']
+    for (var i = 0; i < platforms.length; i++) {
+      var k = platforms[i]
+      sources[k] = {
+        name: '无损·' + k,
+        type: 'music',
+        actions: ['musicUrl'],
+        qualitys: ['flac24bit', 'flac']
+      }
+    }
+    send(E.inited, { sources: sources })
+  }
+
+  function fetchFirst(cb) {
+    var i = 0
+    function next() {
+      if (i >= MANIFEST_URLS.length) return cb(null)
+      var url = MANIFEST_URLS[i++]
+      try {
+        request(url, { method: 'GET' }, function (err, resp) {
+          if (!err && resp && resp.body) {
+            try {
+              var m = typeof resp.body === 'string' ? JSON.parse(resp.body) : resp.body
+              if (m && m.members) return cb(m)
+            } catch (e) {}
+          }
+          next()
+        })
+      } catch (e) { next() }
+    }
+    next()
+  }
+
+  function start() {
+    active = (EMBEDDED.members || [])
+      .filter(function (m) { return m.lossless_ok !== false })
+      .map(function (m) { return m.id })
+
+    if (!selfCheck()) {
+      active = []
+      try { send(E.updateAlert, { version: '校验失败', description: '本地音源完整性校验未通过，已停用全部成员' }) } catch (e) {}
+    }
+
+    registerSources()
+
+    fetchFirst(function (m) {
+      if (!m) return
+      try {
+        var ids = (m.members || []).filter(function (x) { return x.lossless_ok }).map(function (x) { return x.id })
+        if (ids.length) active = ids
+        if (m.version && m.version !== EMBEDDED.version && !alertSent) {
+          alertSent = true
+          try { send(E.updateAlert, { version: m.version, description: '检测到新的无损音源版本，建议重新导入以启用最新成员' }) } catch (e) {}
+        }
+      } catch (e) {}
+    })
+  }
+
+  on(E.request, function (data) {
+    if (data.action !== 'musicUrl') return Promise.reject(new Error('unsupported action'))
+    var order = active.slice()
+    function attempt(i) {
+      if (i >= order.length) return Promise.reject(new Error('暂无可用无损音源'))
+      var h = handlers[order[i]]
+      if (!h) return attempt(i + 1)
+      try {
+        return Promise.resolve(h(data)).then(function (r) {
+          if (typeof r === 'string' && /^https?:\\/\\//.test(r)) return r
+          return attempt(i + 1)
+        }).catch(function () { return attempt(i + 1) })
+      } catch (e) { return attempt(i + 1) }
+    }
+    return attempt(0)
+  })
+
+  start()
+})()
+`
+}
+
+function buildReadme(cfg, manifest) {
+  const owner = cfg.repo.owner
+  const repo = cfg.repo.name
+  const sub = cfg.repo.path ? cfg.repo.path.replace(/^\/+|\/+$/g, '') + '/' : ''
+  const raw = `https://raw.githubusercontent.com/${owner}/${repo}/main/${sub}lossless.js`
+  const cdn = `https://fastly.jsdelivr.net/gh/${owner}/${repo}@main/${sub}lossless.js`
+  const ok = manifest.members.filter(m => m.lossless_ok)
+  const bad = manifest.members.filter(m => !m.lossless_ok)
+  const rows = manifest.members.map(m =>
+    `| ${m.name} | ${m.lossless_ok ? '✅ ' + (m.bestQuality || 'flac') : '❌ ' + (m.rejectReason || '未通过')} | ${m.attribution || '-'} |`
+  ).join('\n')
+
+  return `# 洛雪无损聚合音源
+
+自动拉取社区公益音源，**只保留实测能取到无损音频流（FLAC / FLAC 24bit）的成员**，不区分网易云 / QQ / 酷狗等平台来源。
+
+## 导入（任选一条）
+
+\`\`\`
+${raw}
+\`\`\`
+
+\`\`\`
+${cdn}
+\`\`\`
+
+导入后勾选启用，并把播放音质设为 **FLAC** 或 **FLAC 24bit**。只暴露无损档位，不会出现 320k / 128k 选项。
+
+## 当前成员（${new Date(manifest.generated_at).toISOString().slice(0, 10)}）
+
+| 音源 | 无损探测 | 署名 |
+|---|---|---|
+${rows}
+
+通过 ${ok.length} 个，未通过 ${bad.length} 个。未通过的不进入加载器。
+
+## 自校验说明
+
+\`lossless.js\` 启动时用 \`lx.utils.crypto.md5\` 校验内嵌成员快照与 \`manifest.json\` 中的 MD5 是否一致；不一致则停用全部成员。随后从 GitHub raw → jsDelivr → gh-proxy 依次拉取最新 manifest，按健康状态刷新可用成员。全部网络通道失败时回退到内嵌快照。
+
+## 自动更新
+
+每天北京时间 03:00 由 GitHub Actions 跑一次探测与重建；成员状态、哈希都没变化时不提交，不产生噪音。
+
+## 合规
+
+音源来自网络，版权归原作者所有，仅个人学习研究使用，**禁止商用**，测试后请于 24 小时内清除缓存。上游署名与主页信息完整保留在 \`sources.json\` 与 \`manifest.json\`。
+
+已永久拉黑：LX 独家音源（含 \`shutdown\` 强制关机恶意逻辑）。
+`
+}
+
+module.exports = { buildLoader, buildReadme, md5, sha256 }

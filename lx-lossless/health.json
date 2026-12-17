@@ -1,0 +1,85 @@
+{
+  "checked_at": 1797496174218,
+  "fingerprint": "5ef447d83d83e02a4d39b6acd67aa4153ff1be05a8268fc96547cdd3d6ab32a0",
+  "changed": true,
+  "results": [
+    {
+      "id": "gdstudio",
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "note": "flac24bit:err:This operation was aborted | flac24bit:ext:flac m801.music.126.net"
+    },
+    {
+      "id": "fish",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "拉取失败: This operation was aborted"
+    },
+    {
+      "id": "molan",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID"
+    },
+    {
+      "id": "kxh",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级)"
+    },
+    {
+      "id": "stellarwave",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID"
+    },
+    {
+      "id": "nianxin",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "flac24bit:unknown mcp.nianxinxz.com | flac24bit:unknown mcp.nianxinxz.com | flac24bit:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com"
+    },
+    {
+      "id": "heimusic",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu"
+    },
+    {
+      "id": "jiexiang",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID"
+    },
+    {
+      "id": "hyw",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "拉取失败: HTTP 404"
+    },
+    {
+      "id": "huibq",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "拉取失败: fetch failed"
+    },
+    {
+      "id": "changqing",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "拉取失败: HTTP 404"
+    },
+    {
+      "id": "quandouyao",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP:"
+    },
+    {
+      "id": "helloworld",
+      "lossless_ok": false,
+      "bestQuality": "",
+      "note": "flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac:err:所有API均失败(flac) [url:缺少id字段 | resolve-url:缺少id字段 | api:缺少id字段 | flac:err:所有API均失败(flac) [url:缺少id字段 | resolve-url:缺少id字段 | api:缺少id字段 | flac:err:所有API均失败(flac) [url:缺少id字段 | resolve-url:缺少id字段 | api:缺少id字段"
+    }
+  ]
+}

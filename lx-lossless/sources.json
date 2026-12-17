@@ -1,0 +1,143 @@
+{
+  "comment": "候选源清单。只按‘实测能否取到无损音频流’筛选，不区分 wy/kg/tx 等平台来源。deny 名单永不拉取。",
+  "repo": {
+    "owner": "xiaocheng1993",
+    "name": "xiaocheng_YSC",
+    "path": "lx-lossless"
+  },
+  "qualities": ["flac24bit", "flac"],
+  "deny": [
+    {
+      "id": "lx",
+      "reason": "独家音源含 shutdown 强制关机恶意逻辑（pdone/lx-music-source issue #16），永久拉黑"
+    }
+  ],
+  "sources": [
+    {
+      "id": "gdstudio",
+      "name": "gdstudio音乐源",
+      "url": "https://raw.githubusercontent.com/wangxanshen/lx-music-source/main/gdstudio-source.js",
+      "mirrors": [
+        "https://fastly.jsdelivr.net/gh/wangxanshen/lx-music-source@main/gdstudio-source.js",
+        "https://gcore.jsdelivr.net/gh/wangxanshen/lx-music-source@main/gdstudio-source.js"
+      ],
+      "attribution": "@author lx-music / @homepage https://github.com/lyswhut/lx-music-desktop",
+      "note": "代码经人工通读无危险模式；五平台声明 flac+flac24bit，内置降级链"
+    },
+    {
+      "id": "fish",
+      "name": "fish_music",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/fish/latest.js",
+      "mirrors": [
+        "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/fish/latest.js"
+      ],
+      "attribution": "by 大鱼吃小鱼",
+      "note": "聚合源，2026-11-30 实测抽检仍在线"
+    },
+    {
+      "id": "molan",
+      "name": "墨澜音乐源",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/molan/latest.js",
+      "mirrors": [
+        "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/molan/latest.js"
+      ],
+      "attribution": "by 墨澜",
+      "note": "全平台 FLAC，部分档位可能需 Cookie"
+    },
+    {
+      "id": "kxh",
+      "name": "K×H测试",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/kxh/latest.js",
+      "mirrors": [
+        "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/kxh/latest.js"
+      ],
+      "attribution": "by K×H",
+      "note": "24bit 档候选"
+    },
+    {
+      "id": "stellarwave",
+      "name": "stellarwave 星澜",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/stellarwave/latest.js",
+      "mirrors": [
+        "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/stellarwave/latest.js"
+      ],
+      "attribution": "by 星澜团队",
+      "note": "聚合源，2026-11-30 实测抽检仍在线"
+    },
+    {
+      "id": "nianxin",
+      "name": "念心音源",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/nianxin/latest.js",
+      "mirrors": [
+        "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/nianxin/latest.js"
+      ],
+      "attribution": "by 念心",
+      "note": "全平台 FLAC 候选"
+    },
+    {
+      "id": "heimusic",
+      "name": "Hei Music 聚合源",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/heimusic/latest.js",
+      "mirrors": ["https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/heimusic/latest.js"],
+      "attribution": "by Hei",
+      "note": "2026-11-30 抽检在线"
+    },
+    {
+      "id": "jiexiang",
+      "name": "杰翔聚合音源",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/jiexiang/latest.js",
+      "mirrors": ["https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/jiexiang/latest.js"],
+      "attribution": "by 杰翔",
+      "note": "聚合源候选"
+    },
+    {
+      "id": "hyw",
+      "name": "HYW 音乐源",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/hyw/latest.js",
+      "mirrors": ["https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/hyw/latest.js"],
+      "attribution": "HYWmusic 公益版",
+      "note": "公益源候选"
+    },
+    {
+      "id": "huibq",
+      "name": "Huibq 音源",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/huibq/latest.js",
+      "mirrors": ["https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/huibq/latest.js"],
+      "attribution": "Huibq/keep-alive",
+      "note": "长期维护候选"
+    },
+    {
+      "id": "changqing",
+      "name": "长青音源",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/changqing/latest.js",
+      "mirrors": ["https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/changqing/latest.js"],
+      "attribution": "长青SVIP音源 by 元力菌",
+      "note": "全平台 FLAC 候选"
+    },
+    {
+      "id": "quandouyao",
+      "name": "全豆要聚合源",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/quandouyao/latest.js",
+      "mirrors": ["https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/quandouyao/latest.js"],
+      "attribution": "全豆要",
+      "note": "多链路聚合候选"
+    },
+    {
+      "id": "helloworld",
+      "name": "HelloWorld 音源",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/helloworld/latest.js",
+      "mirrors": ["https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/helloworld/latest.js"],
+      "attribution": "by hello world",
+      "note": "2026-11-30 抽检在线"
+    }
+  ],
+  "probe": {
+    "samples": [
+      { "name": "晴天", "singer": "周杰伦" },
+      { "name": "稻香", "singer": "周杰伦" },
+      { "name": "孤勇者", "singer": "陈奕迅" }
+    ],
+    "timeoutMs": 8000,
+    "perSourceTries": 2
+  }
+}
