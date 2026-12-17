@@ -1,0 +1,36 @@
+name: 更新无损音源
+
+on:
+  schedule:
+    # 北京时间每天 03:00（UTC 19:00）
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lx-lossless-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 拉取候选源并实测无损
+        working-directory: lx-lossless
+        run: node tools/update.js
+
+      - name: 提交变化（无变化则不产生提交）
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: 每日无损音源探测更新"
+          commit_user_name: lossless-bot
+          commit_user_email: lossless-bot@users.noreply.github.com
