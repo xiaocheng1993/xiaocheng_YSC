@@ -1,8 +1,8 @@
 {
-  "version": "v1.0",
-  "generated_at": 1797823931913,
+  "version": "v1.3",
+  "generated_at": 1797848209837,
   "buildDate": "2026-12-21",
-  "fingerprint": "ba46c5a0d8ee7df45146090fc538534a54eb8cdc119f73e495c53241cc43c5aa",
+  "fingerprint": "c4710b2c4f5b94c490c44da97dfcc41ab54a8d890288dd090755c872ba7b4322",
   "quality": [
     "flac24bit",
     "flac"
@@ -13,6 +13,7 @@
       "reason": "独家音源含 shutdown 强制关机恶意逻辑（pdone/lx-music-source issue #16），永久拉黑"
     }
   ],
+  "loaderHash": "d401779b6ab222b7eeb958976e7242e3",
   "members": [
     {
       "id": "gdstudio",
@@ -22,10 +23,27 @@
       "sha256": "05631b29ff18a4b8688b4464abf0f38952474cd4d8d6c4149c365b0190c7fd28",
       "lossless_ok": true,
       "bestQuality": "flac24bit",
+      "platforms": [
+        "wy"
+      ],
+      "caps": {
+        "wy": [
+          "flac24bit",
+          "flac"
+        ]
+      },
+      "bestByPlatform": {
+        "wy": {
+          "quality": "flac24bit",
+          "url": "https://m701.music.126.net/20261221151829/504f1ce2e6612d3877f499308a1573da/jdymusic/obj/wo3DlMOGwrbDjj7DisKw/83166925821/c1b9/e940/b653/3ef5572d662ec84138df7f82384b4c3e.flac",
+          "how": "ext:flac",
+          "note": "wy/flac24bit:ext:flac m701.music.126.net"
+        }
+      },
       "rejectReason": "",
       "attribution": "@author lx-music / @homepage https://github.com/lyswhut/lx-music-desktop",
-      "url": "https://gcore.jsdelivr.net/gh/wangxanshen/lx-music-source@main/gdstudio-source.js",
-      "probeNote": "flac24bit:err:This operation was aborted | flac24bit:ext:flac m801.music.126.net",
+      "url": "https://raw.githubusercontent.com/wangxanshen/lx-music-source/main/gdstudio-source.js",
+      "probeNote": "wy/flac24bit:ext:flac m701.music.126.net | wy/flac:ext:flac m701.music.126.net | tx/flac24bit:err:Invalid search response | tx/flac24bit:err:Invalid search response | tx/flac24bit:err:Invalid search response | tx/flac:err:Invalid search response | tx/flac:err:Invalid search response | tx/flac:err:Invalid search response",
       "author": "lx-music"
     },
     {
@@ -34,12 +52,29 @@
       "version": "1.10.0",
       "md5": "9dddc9c2cf2c8e35b2387948348886dc",
       "sha256": "33c2a263934bf915f091f5c8d0ec5439e3a40b6274727f41f76bb5b806ec271b",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "rejectReason": "无损探测失败: flac24bit:err:timeout 8000ms | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing",
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "platforms": [
+        "wy"
+      ],
+      "caps": {
+        "wy": [
+          "flac24bit",
+          "flac"
+        ]
+      },
+      "bestByPlatform": {
+        "wy": {
+          "quality": "flac24bit",
+          "url": "http://m701.music.126.net/20261221151848/643b8239263f8f630f7727c7eb87d259/jdymusic/obj/wo3DlMOGwrbDjj7DisKw/29313220231/8b9e/c440/346d/e9f920f99122c9fba4bc3dc54a11f2e4.flac?vuutv=U3zYKkiI5UUlIEYP5Xj31tSNBqcHX7kj9lUHz9dr2iiQfnIS8aAdVdhMkSZNHCI/tS4fon9lWxLJlwwq26IEgVg0Vj6nOBdI4/G5a3M4ias=",
+          "how": "ext:flac",
+          "note": "wy/flac24bit:ext-lossy:mp3 m801.music.126.net | wy/flac24bit:ext-lossy:mp3 m801.music.126.net | wy/flac24bit:ext:flac m701.music.126.net"
+        }
+      },
+      "rejectReason": "",
       "attribution": "by 大鱼吃小鱼",
-      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/fish/latest.js",
-      "probeNote": "flac24bit:err:timeout 8000ms | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/fish/latest.js",
+      "probeNote": "wy/flac24bit:ext-lossy:mp3 m801.music.126.net | wy/flac24bit:ext-lossy:mp3 m801.music.126.net | wy/flac24bit:ext:flac m701.music.126.net | wy/flac:ext-lossy:mp3 m801.music.126.net | wy/flac:ext-lossy:mp3 m801.music.126.net | wy/flac:ext:flac m701.music.126.net | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms",
       "author": "大鱼吃小鱼"
     },
     {
@@ -48,12 +83,40 @@
       "version": "2.3.0",
       "md5": "9cabe291cda593a5f6387aaead5862fe",
       "sha256": "9667af5501684e6948d8a24d20269cc90af6aa0fc196f2e6b8534f82ef053dd2",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "rejectReason": "无损探测失败: flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "platforms": [
+        "wy",
+        "tx"
+      ],
+      "caps": {
+        "wy": [
+          "flac24bit",
+          "flac"
+        ],
+        "tx": [
+          "flac24bit",
+          "flac"
+        ]
+      },
+      "bestByPlatform": {
+        "wy": {
+          "quality": "flac24bit",
+          "url": "https://m701.music.126.net/20261221151948/e04d4fab3979e27899e076ac66707a54/jdymusic/obj/wo3DlMOGwrbDjj7DisKw/57805175044/3802/48d1/c851/c4b1e68a05b3b84afb39cb9b65448154.flac",
+          "how": "ext:flac",
+          "note": "wy/flac24bit:ext:flac m701.music.126.net"
+        },
+        "tx": {
+          "quality": "flac24bit",
+          "url": "http://ws.stream.qqmusic.qq.com/Q001001MvKtb0pqYPR.flac?guid=0&vkey=AAC9646265B1149EF8F7C6904BD74776105CE70932E55DFC5BC4B6EB42E85A7959F0CADACBD15BD043A454C98544254C94D9A6957DDEDFDA__v2b9ab326&uin=1152921505349757380&fromtag=119764",
+          "how": "ext:flac",
+          "note": "tx/flac24bit:ext:flac ws.stream.qqmusic.qq.com"
+        }
+      },
+      "rejectReason": "",
       "attribution": "by 墨澜",
-      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/molan/latest.js",
-      "probeNote": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/molan/latest.js",
+      "probeNote": "wy/flac24bit:ext:flac m701.music.126.net | wy/flac:ext:flac m801.music.126.net | tx/flac24bit:ext:flac ws.stream.qqmusic.qq.com | tx/flac:ext:flac ws.stream.qqmusic.qq.com",
       "author": "白姬9527(2449067834)"
     },
     {
@@ -64,10 +127,13 @@
       "sha256": "5c0fd239110e4835533d7f289ad895cae2ded3917af501db0650f08f592265ea",
       "lossless_ok": false,
       "bestQuality": "",
-      "rejectReason": "无损探测失败: flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降",
+      "platforms": [],
+      "caps": {},
+      "bestByPlatform": {},
+      "rejectReason": "无损探测失败（所有平台）: wy/flac24bit:err:timeout 8000ms | wy/flac24bit:err:timeout 8000ms | wy/flac24bit:err:timeout 8000ms | wy/flac:err:timeout 8000ms | wy/flac:err:timeout 8000ms | wy/flac:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/",
       "attribution": "by K×H",
-      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/kxh/latest.js",
-      "probeNote": "flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级)",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/kxh/latest.js",
+      "probeNote": "wy/flac24bit:err:timeout 8000ms | wy/flac24bit:err:timeout 8000ms | wy/flac24bit:err:timeout 8000ms | wy/flac:err:timeout 8000ms | wy/flac:err:timeout 8000ms | wy/flac:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms",
       "author": "HYW & Koneko"
     },
     {
@@ -76,12 +142,40 @@
       "version": "v3.2.0",
       "md5": "cefa182490563c10111aed77ada8b80d",
       "sha256": "a1c565851dea2e4209a2695a4e5af27f6425121aea3510510d3cc70c317b7c34",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "rejectReason": "无损探测失败: flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "platforms": [
+        "wy",
+        "tx"
+      ],
+      "caps": {
+        "wy": [
+          "flac24bit",
+          "flac"
+        ],
+        "tx": [
+          "flac24bit",
+          "flac"
+        ]
+      },
+      "bestByPlatform": {
+        "wy": {
+          "quality": "flac24bit",
+          "url": "http://m801.music.126.net/20261221151611/a9d5f1ed2321dd472d5fcc8c7e01a154/jdymusic/obj/wo3DlMOGwrbDjj7DisKw/57805172758/6b4c/abd5/5148/7746218cdb15d813223d95c5047b6347.flac?vuutv=pHWFGAEzKrMRZPJuxs3kHtE32DedRWsdYo556DO4cjKvc+VknkAQ/jaI7duN1lp6cLtP8fTMX8EXQmCh2+0xeXRmnZctp1Ituy0YAPLdJ2c=",
+          "how": "ext:flac",
+          "note": "wy/flac24bit:ext:flac m801.music.126.net"
+        },
+        "tx": {
+          "quality": "flac24bit",
+          "url": "http://ws.stream.qqmusic.qq.com/F000003Qui1q2u1Zho.flac?guid=0&vkey=A51470A57987225487DDEFB08416E372E8132EB047482FA297B1C508FA98E999C892EF8B508DE408D61093423780F4B9D7552BF440A42DCA__v21e2a17c5&uin=1152921505349757380&fromtag=119114",
+          "how": "ext:flac",
+          "note": "tx/flac24bit:ext:flac ws.stream.qqmusic.qq.com"
+        }
+      },
+      "rejectReason": "",
       "attribution": "by 星澜团队",
-      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/stellarwave/latest.js",
-      "probeNote": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/stellarwave/latest.js",
+      "probeNote": "wy/flac24bit:ext:flac m801.music.126.net | wy/flac:ext:flac m801.music.126.net | tx/flac24bit:ext:flac ws.stream.qqmusic.qq.com | tx/flac:ext:flac ws.stream.qqmusic.qq.com",
       "author": "星澜团队"
     },
     {
@@ -92,7 +186,10 @@
       "sha256": "",
       "lossless_ok": false,
       "bestQuality": "",
-      "rejectReason": "拉取失败: fetch failed",
+      "platforms": [],
+      "caps": {},
+      "bestByPlatform": {},
+      "rejectReason": "拉取失败: This operation was aborted",
       "attribution": "by 念心",
       "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/nianxin/latest.js",
       "probeNote": "",
@@ -104,12 +201,29 @@
       "version": "v2.2.2-261031-fix",
       "md5": "eb0af591398bcb6b98c769d31bf20efc",
       "sha256": "cd87938c782444dbb238d21b1f3f1a88a59c16e2905d3ed41e8a65c49dc77b62",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "rejectReason": "无损探测失败: flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | f",
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "platforms": [
+        "wy"
+      ],
+      "caps": {
+        "wy": [
+          "flac24bit",
+          "flac"
+        ]
+      },
+      "bestByPlatform": {
+        "wy": {
+          "quality": "flac24bit",
+          "url": "https://m801.music.126.net/20261221152221/993740655dbad6a7e58b7fb53a503692/jdymusic/obj/wo3DlMOGwrbDjj7DisKw/57805175044/3802/48d1/c851/c4b1e68a05b3b84afb39cb9b65448154.flac",
+          "how": "ext:flac",
+          "note": "wy/flac24bit:ext:flac m801.music.126.net"
+        }
+      },
+      "rejectReason": "",
       "attribution": "by Hei",
-      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/heimusic/latest.js",
-      "probeNote": "flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/heimusic/latest.js",
+      "probeNote": "wy/flac24bit:ext:flac m801.music.126.net | wy/flac:ext:flac m701.music.126.net | tx/flac24bit:ext-lossy:m4a isure6.stream.qqmusic.qq.com | tx/flac24bit:ext-lossy:m4a isure6.stream.qqmusic.qq.com | tx/flac24bit:ext-lossy:m4a isure6.stream.qqmusic.qq.com | tx/flac:ext-lossy:m4a isure6.stream.qqmusic.qq.com | tx/flac:ext-lossy:m4a isure6.stream.qqmusic.qq.com | tx/flac:ext-lossy:m4a isure6.stream.qqmusic.qq.com",
       "author": "Compile by CatXiaolan"
     },
     {
@@ -118,12 +232,40 @@
       "version": "2.3.0",
       "md5": "210781c06a445e5f4719dc1391bc46ae",
       "sha256": "46a151119f72e2b04e7fa1a42baf2208f82be5d94c0c1b580eab5b23e754149d",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "rejectReason": "无损探测失败: flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "platforms": [
+        "wy",
+        "tx"
+      ],
+      "caps": {
+        "wy": [
+          "flac24bit",
+          "flac"
+        ],
+        "tx": [
+          "flac24bit",
+          "flac"
+        ]
+      },
+      "bestByPlatform": {
+        "wy": {
+          "quality": "flac24bit",
+          "url": "https://m701.music.126.net/20261221152254/69094d3010f827db2251f1a29324dd6f/jdymusic/obj/wo3DlMOGwrbDjj7DisKw/80198084699/5b60/c642/e6ab/c7cf181a9e3da4894465dd57662a7e71.flac",
+          "how": "ext:flac",
+          "note": "wy/flac24bit:err:timeout 8000ms | wy/flac24bit:ext:flac m701.music.126.net"
+        },
+        "tx": {
+          "quality": "flac24bit",
+          "url": "http://ws.stream.qqmusic.qq.com/Q001001MvKtb0pqYPR.flac?guid=0&vkey=AAC9646265B1149EF8F7C6904BD74776105CE70932E55DFC5BC4B6EB42E85A7959F0CADACBD15BD043A454C98544254C94D9A6957DDEDFDA__v2b9ab326&uin=1152921505349757380&fromtag=119764",
+          "how": "ext:flac",
+          "note": "tx/flac24bit:ext:flac ws.stream.qqmusic.qq.com"
+        }
+      },
+      "rejectReason": "",
       "attribution": "by 杰翔",
       "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/jiexiang/latest.js",
-      "probeNote": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
+      "probeNote": "wy/flac24bit:err:timeout 8000ms | wy/flac24bit:ext:flac m701.music.126.net | wy/flac:ext:flac m701.music.126.net | tx/flac24bit:ext:flac ws.stream.qqmusic.qq.com | tx/flac:ext:flac ws.stream.qqmusic.qq.com",
       "author": "https://qm.qq.com/cgi-bin/qm/qr?k=dEBGYbmu1lIRp7bAgHFim0W1uDsYl9v5&jump_from=webapi&authKey=fmTG96MhfqDQ5KARA/OvnuWAigCAloClvYhtSiEQd0jQneXmGons54BwlAh1+bUi"
     },
     {
@@ -134,6 +276,9 @@
       "sha256": "",
       "lossless_ok": false,
       "bestQuality": "",
+      "platforms": [],
+      "caps": {},
+      "bestByPlatform": {},
       "rejectReason": "拉取失败: HTTP 404",
       "attribution": "HYWmusic 公益版",
       "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/hyw/latest.js",
@@ -148,6 +293,9 @@
       "sha256": "",
       "lossless_ok": false,
       "bestQuality": "",
+      "platforms": [],
+      "caps": {},
+      "bestByPlatform": {},
       "rejectReason": "拉取失败: HTTP 404",
       "attribution": "Huibq/keep-alive",
       "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/huibq/latest.js",
@@ -162,6 +310,9 @@
       "sha256": "",
       "lossless_ok": false,
       "bestQuality": "",
+      "platforms": [],
+      "caps": {},
+      "bestByPlatform": {},
       "rejectReason": "拉取失败: HTTP 404",
       "attribution": "长青SVIP音源 by 元力菌",
       "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/changqing/latest.js",
@@ -176,10 +327,13 @@
       "sha256": "ee8470a3752be598b1215209b6f4ffd7fd53af67d54a8b458cebe110e5610911",
       "lossless_ok": false,
       "bestQuality": "",
-      "rejectReason": "无损探测失败: flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | f",
+      "platforms": [],
+      "caps": {},
+      "bestByPlatform": {},
+      "rejectReason": "无损探测失败（所有平台）: wy/flac24bit:unknown 175.27.166.236 | wy/flac24bit:unknown 175.27.166.236 | wy/flac24bit:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | tx/flac24bit:",
       "attribution": "全豆要",
-      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/quandouyao/latest.js",
-      "probeNote": "flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP:",
+      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/quandouyao/latest.js",
+      "probeNote": "wy/flac24bit:unknown 175.27.166.236 | wy/flac24bit:unknown 175.27.166.236 | wy/flac24bit:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | tx/flac24bit:unknown 175.27.166.236 | tx/flac24bit:unknown 175.27.166.236 | tx/flac24bit:unknown 175.27.166.236 | tx/flac:unknown 175.27.166.236 | tx/flac:unknown 175.27.166.236 | tx/flac:unknown 175.27.166.236",
       "author": "全豆要 & Gemini & Toskysun & TZB679 & DeepSeek优化"
     },
     {
@@ -188,12 +342,29 @@
       "version": "260925",
       "md5": "43bec2edc7a75dfae0f5f990ab04cf41",
       "sha256": "12d7a289647b4f4ff8b94d4b27d06a55b7ca9b9be6ac89c602cac2052eced723",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "rejectReason": "无损探测失败: flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | f",
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "platforms": [
+        "wy"
+      ],
+      "caps": {
+        "wy": [
+          "flac24bit",
+          "flac"
+        ]
+      },
+      "bestByPlatform": {
+        "wy": {
+          "quality": "flac24bit",
+          "url": "https://m801.music.126.net/20261221152443/af29eacebdc4e2bd46fb1bf2f985c63b/jdymusic/obj/wo3DlMOGwrbDjj7DisKw/57805175044/3802/48d1/c851/c4b1e68a05b3b84afb39cb9b65448154.flac?vuutv=vQmkle8noPOLU6r/9VXVAAkEDNhiuZOtx1YjJx5H/9uexRfiV0OmggrLhtW7V8GHprNT67EbgkJmrVgeby6BX0b5hqeBG3w49UkV/0Xkwfg=",
+          "how": "ext:flac",
+          "note": "wy/flac24bit:ext:flac m801.music.126.net"
+        }
+      },
+      "rejectReason": "",
       "attribution": "by hello world",
       "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/helloworld/latest.js",
-      "probeNote": "flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac:err:所有API均失败(flac) [url:缺少id字段 | resolve-url:缺少id字段 | api:缺少id字段 | flac:err:所有API均失败(flac) [url:缺少id字段 | resolve-url:缺少id字段 | api:缺少id字段 | flac:err:所有API均失败(flac) [url:缺少id字段 | resolve-url:缺少id字段 | api:缺少id字段",
+      "probeNote": "wy/flac24bit:ext:flac m801.music.126.net | wy/flac:ext:flac m801.music.126.net | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms",
       "author": "hello world"
     }
   ]

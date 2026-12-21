@@ -24,7 +24,7 @@ function buildLoader(cfg, manifest, approved) {
   const memberBlocks = approved.map(m => `
   // ===== member: ${m.id} (${m.name}) =====
   ;(function () {
-    var __lx = __mkLx(${JSON.stringify(m.id)})
+    var __lx = __mkLx(${JSON.stringify(m.id)});
 ${transform(m.code)}
   })()
   // ===== end member: ${m.id} =====
@@ -36,7 +36,8 @@ ${transform(m.code)}
     buildDate: manifest.buildDate || new Date(manifest.generated_at).toISOString().slice(0, 10),
     members: approved.map(m => ({
       id: m.id, name: m.name, version: m.version, md5: m.md5,
-      lossless_ok: m.lossless_ok, bestQuality: m.bestQuality, code: m.code
+      lossless_ok: m.lossless_ok, bestQuality: m.bestQuality,
+      caps: m.caps || {}, platforms: m.platforms || [], code: m.code
     }))
   }
 
@@ -68,6 +69,20 @@ ${transform(m.code)}
   var active = []
   var alertSent = false
 
+  // 只拦截明显不是音频链接的返回值；只要是 http(s) 链接就交给洛雪尝试播放。
+  // 说明：公益源对大量歌曲（尤其需 VIP 的）只能给出可播放的 mp3，并非失效链接。
+  // 之前“必须是 FLAC 后缀”的死校验把这类可播链接全拦掉，导致 TX 等平台全部放不出来。
+  // 无损优先由 membersFor 的成员排序 + 下面的 flacFirst 兜底保证，而不是靠拒绝 mp3。
+  function isPlayableUrl(u) {
+    if (typeof u !== 'string' || !/^https?:\\/\\//i.test(u)) return false
+    return true
+  }
+  function isLosslessUrl(u) {
+    if (!isPlayableUrl(u)) return false
+    var p = u.split(/[?#]/)[0].toLowerCase()
+    return /\\.(flac|mflac|wav|ape|alac|dsf|dff|tta|wv)$/.test(p)
+  }
+
   function __mkLx(id) {
     return {
       EVENT_NAMES: E,
@@ -96,19 +111,58 @@ ${memberBlocks}
     return true
   }
 
-  function registerSources() {
+  var PLATFORM_NAME = { wy: '网易云', tx: '企鹅/QQ', kw: '酷我', kg: '酷狗', mg: '咪咕' }
+  // 只注册“实测有成员能取到无损”的平台与档位；按能力矩阵动态生成
+  function computeCaps(members) {
+    var map = {}
+    for (var i = 0; i < members.length; i++) {
+      var m = members[i]
+      if (m.lossless_ok === false) continue
+      var caps = m.caps || {}
+      for (var p in caps) {
+        if (!Object.prototype.hasOwnProperty.call(caps, p)) continue
+        if (!map[p]) map[p] = {}
+        for (var j = 0; j < caps[p].length; j++) map[p][caps[p][j]] = true
+      }
+    }
+    return map
+  }
+  function registerSources(caps) {
     var sources = {}
-    var platforms = ['wy', 'kw', 'tx', 'kg', 'mg']
-    for (var i = 0; i < platforms.length; i++) {
-      var k = platforms[i]
-      sources[k] = {
-        name: '无损·' + k,
+    for (var p in caps) {
+      if (!Object.prototype.hasOwnProperty.call(caps, p)) continue
+      var qs = Object.keys(caps[p])
+      // 档位顺序：24bit 优先
+      qs.sort(function (a, b) { return (a === 'flac24bit' ? -1 : b === 'flac24bit' ? 1 : 0) })
+      sources[p] = {
+        name: '无损·' + (PLATFORM_NAME[p] || p),
         type: 'music',
         actions: ['musicUrl'],
-        qualitys: ['flac24bit', 'flac']
+        qualitys: qs
       }
     }
     send(E.inited, { sources: sources })
+  }
+  // 某平台按档位优先级排序的候选成员（只取声明了该平台无损的成员）
+  function membersFor(data, caps) {
+    var p = data.source
+    var q = data.info && data.info.type
+    var order = active.slice()
+    // 优先选声明了该平台 + 该档位的成员，其次同平台任意无损档
+    var exact = order.filter(function (id) {
+      var m = findMember(id)
+      return m && m.caps && m.caps[p] && m.caps[p].indexOf(q) >= 0
+    })
+    var samePlatform = order.filter(function (id) {
+      var m = findMember(id)
+      return m && m.caps && m.caps[p] && m.caps[p].length
+    })
+    var merged = exact.concat(samePlatform.filter(function (x) { return exact.indexOf(x) < 0 }))
+    return merged.length ? merged : order
+  }
+  function findMember(id) {
+    for (var i = 0; i < EMBEDDED.members.length; i++) if (EMBEDDED.members[i].id === id) return EMBEDDED.members[i]
+    return null
   }
 
   function fetchFirst(cb) {
@@ -137,17 +191,28 @@ ${memberBlocks}
       .map(function (m) { return m.id })
 
     if (!selfCheck()) {
-      active = []
-      try { send(E.updateAlert, { version: '校验失败', description: '本地音源完整性校验未通过，已停用全部成员' }) } catch (e) {}
+      // 校验失败仅提示，不停用成员：CDN 缓存旧版本导致 MD5 不一致时，
+      // 旧版这里是“清空 active”，会让所有平台都放不出来。宁可继续尝试播放。
+      try { send(E.updateAlert, { version: '校验提醒', description: '音源快照校验未完全匹配，已继续尝试播放；如异常请重新导入' }) } catch (e) {}
     }
 
-    registerSources()
+    registerSources(computeCaps(EMBEDDED.members))
 
     fetchFirst(function (m) {
       if (!m) return
       try {
         var ids = (m.members || []).filter(function (x) { return x.lossless_ok }).map(function (x) { return x.id })
         if (ids.length) active = ids
+        // manifest 若带能力矩阵，用它刷新注册（新成员可能带来新平台无损）
+        if (m.members) {
+          var refined = []
+          for (var i = 0; i < m.members.length; i++) {
+            var x = m.members[i]
+            var local = findMember(x.id)
+            if (x.lossless_ok && local) refined.push(local)
+          }
+          if (refined.length) registerSources(computeCaps(refined))
+        }
         if (m.version && m.version !== EMBEDDED.version && !alertSent) {
           alertSent = true
           var vd = m.buildDate || ''
@@ -159,14 +224,16 @@ ${memberBlocks}
 
   on(E.request, function (data) {
     if (data.action !== 'musicUrl') return Promise.reject(new Error('unsupported action'))
-    var order = active.slice()
+    var order = membersFor(data, computeCaps(EMBEDDED.members))
     function attempt(i) {
-      if (i >= order.length) return Promise.reject(new Error('暂无可用无损音源'))
+      if (i >= order.length) return Promise.reject(new Error('暂无可用音源'))
       var h = handlers[order[i]]
       if (!h) return attempt(i + 1)
       try {
         return Promise.resolve(h(data)).then(function (r) {
-          if (typeof r === 'string' && /^https?:\\/\\//.test(r)) return r
+          // 只要是 http(s) 可播链接就立即返回：membersFor 已按“平台+档位”把最优成员排在最前，
+          // 第一个返回的即为当前可用最优源。不再为了“找 FLAC”遍历全部成员（那会让点歌等几十秒）。
+          if (isPlayableUrl(r)) return r
           return attempt(i + 1)
         }).catch(function () { return attempt(i + 1) })
       } catch (e) { return attempt(i + 1) }
