@@ -132,6 +132,7 @@
     }
   ],
   "probe": {
+    "qualityPlatforms": ["wy", "tx"],
     "samples": [
       { "name": "晴天", "singer": "周杰伦" },
       { "name": "稻香", "singer": "周杰伦" },
