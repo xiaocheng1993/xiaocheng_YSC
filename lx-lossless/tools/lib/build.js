@@ -24,7 +24,7 @@ function buildLoader(cfg, manifest, approved) {
   const memberBlocks = approved.map(m => `
   // ===== member: ${m.id} (${m.name}) =====
   ;(function () {
-    var __lx = __mkLx(${JSON.stringify(m.id)})
+    var __lx = __mkLx(${JSON.stringify(m.id)});
 ${transform(m.code)}
   })()
   // ===== end member: ${m.id} =====
@@ -68,6 +68,17 @@ ${transform(m.code)}
   var inited = {}
   var active = []
   var alertSent = false
+
+  // 关键：成员可能返回“兜底 mp3 链”冒充无损（如采集失败时的占位链接）。
+  // 必须在采用前校验音频流确实是无损格式，否则洛雪会拿到失效/有损链接并提示失效。
+  // QQ 真 FLAC 链形如 .../F000xxx.flac?... 或 .../C400xxx.mflac?...，均带无损后缀。
+  function isLosslessUrl(u) {
+    if (typeof u !== 'string' || !/^https?:\\/\\//i.test(u)) return false
+    var p = u.split(/[?#]/)[0].toLowerCase()
+    if (/\\.(flac|mflac|wav|ape|alac|dsf|dff|tta|wv)$/.test(p)) return true
+    // 明确的有损后缀，或无后缀的中转/兜底链，一律拒绝
+    return false
+  }
 
   function __mkLx(id) {
     return {
@@ -216,7 +227,7 @@ ${memberBlocks}
       if (!h) return attempt(i + 1)
       try {
         return Promise.resolve(h(data)).then(function (r) {
-          if (typeof r === 'string' && /^https?:\\/\\//.test(r)) return r
+          if (isLosslessUrl(r)) return r
           return attempt(i + 1)
         }).catch(function () { return attempt(i + 1) })
       } catch (e) { return attempt(i + 1) }

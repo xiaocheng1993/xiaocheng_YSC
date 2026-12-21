@@ -1,55 +1,55 @@
 {
-  "checked_at": 1797804263297,
-  "fingerprint": "943bd9e301eb657ab3d76977e71879478b590a9ed2460f5fe6e413b768a1f370",
-  "changed": false,
+  "checked_at": 1797836433802,
+  "fingerprint": "c4710b2c4f5b94c490c44da97dfcc41ab54a8d890288dd090755c872ba7b4322",
+  "changed": true,
   "results": [
     {
       "id": "gdstudio",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "note": "flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response"
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "note": "wy/flac24bit:ext:flac m701.music.126.net | wy/flac:ext:flac m701.music.126.net | tx/flac24bit:err:Invalid search response | tx/flac24bit:err:Invalid search response | tx/flac24bit:err:Invalid search response | tx/flac:err:Invalid search response | tx/flac:err:Invalid search response | tx/flac:err:Invalid search response"
     },
     {
       "id": "fish",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "note": "flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing"
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "note": "wy/flac24bit:ext-lossy:mp3 m801.music.126.net | wy/flac24bit:ext-lossy:mp3 m801.music.126.net | wy/flac24bit:ext:flac m701.music.126.net | wy/flac:ext-lossy:mp3 m801.music.126.net | wy/flac:ext-lossy:mp3 m801.music.126.net | wy/flac:ext:flac m701.music.126.net | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms"
     },
     {
       "id": "molan",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "note": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID"
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "note": "wy/flac24bit:ext:flac m701.music.126.net | wy/flac:ext:flac m801.music.126.net | tx/flac24bit:ext:flac ws.stream.qqmusic.qq.com | tx/flac:ext:flac ws.stream.qqmusic.qq.com"
     },
     {
       "id": "kxh",
       "lossless_ok": false,
       "bestQuality": "",
-      "note": "flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级)"
+      "note": "wy/flac24bit:err:timeout 8000ms | wy/flac24bit:err:timeout 8000ms | wy/flac24bit:err:timeout 8000ms | wy/flac:err:timeout 8000ms | wy/flac:err:timeout 8000ms | wy/flac:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms"
     },
     {
       "id": "stellarwave",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "note": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID"
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "note": "wy/flac24bit:ext:flac m801.music.126.net | wy/flac:ext:flac m801.music.126.net | tx/flac24bit:ext:flac ws.stream.qqmusic.qq.com | tx/flac:ext:flac ws.stream.qqmusic.qq.com"
     },
     {
       "id": "nianxin",
       "lossless_ok": false,
       "bestQuality": "",
-      "note": "flac24bit:unknown mcp.nianxinxz.com | flac24bit:unknown mcp.nianxinxz.com | flac24bit:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com"
+      "note": "拉取失败: This operation was aborted"
     },
     {
       "id": "heimusic",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "note": "flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu"
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "note": "wy/flac24bit:ext:flac m801.music.126.net | wy/flac:ext:flac m701.music.126.net | tx/flac24bit:ext-lossy:m4a isure6.stream.qqmusic.qq.com | tx/flac24bit:ext-lossy:m4a isure6.stream.qqmusic.qq.com | tx/flac24bit:ext-lossy:m4a isure6.stream.qqmusic.qq.com | tx/flac:ext-lossy:m4a isure6.stream.qqmusic.qq.com | tx/flac:ext-lossy:m4a isure6.stream.qqmusic.qq.com | tx/flac:ext-lossy:m4a isure6.stream.qqmusic.qq.com"
     },
     {
       "id": "jiexiang",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "note": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID"
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "note": "wy/flac24bit:err:timeout 8000ms | wy/flac24bit:ext:flac m701.music.126.net | wy/flac:ext:flac m701.music.126.net | tx/flac24bit:ext:flac ws.stream.qqmusic.qq.com | tx/flac:ext:flac ws.stream.qqmusic.qq.com"
     },
     {
       "id": "hyw",
@@ -73,13 +73,13 @@
       "id": "quandouyao",
       "lossless_ok": false,
       "bestQuality": "",
-      "note": "flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP:"
+      "note": "wy/flac24bit:unknown 175.27.166.236 | wy/flac24bit:unknown 175.27.166.236 | wy/flac24bit:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | tx/flac24bit:unknown 175.27.166.236 | tx/flac24bit:unknown 175.27.166.236 | tx/flac24bit:unknown 175.27.166.236 | tx/flac:unknown 175.27.166.236 | tx/flac:unknown 175.27.166.236 | tx/flac:unknown 175.27.166.236"
     },
     {
       "id": "helloworld",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "note": "flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac:err:所有API均失败(flac) [url:缺少id字段 | resolve-url:缺少id字段 | api:缺少id字段 | flac:err:所有API均失败(flac) [url:缺少id字段 | resolve-url:缺少id字段 | api:缺少id字段 | flac:err:所有API均失败(flac) [url:缺少id字段 | resolve-url:缺少id字段 | api:缺少id字段"
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "note": "wy/flac24bit:ext:flac m801.music.126.net | wy/flac:ext:flac m801.music.126.net | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms | tx/flac:err:timeout 8000ms"
     }
   ]
 }

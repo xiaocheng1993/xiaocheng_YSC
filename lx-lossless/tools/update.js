@@ -124,9 +124,12 @@ async function main() {
     results.push(rec)
   }
 
+  // 加载器模板本身的哈希也纳入指纹：修复加载器逻辑（如音质校验）后必须触发重建与版本递增
+  const loaderHash = md5(fs.readFileSync(path.join(ROOT, 'tools', 'lib', 'build.js'), 'utf8'))
   const core = {
     quality: cfg.qualities,
     deny: cfg.deny,
+    loaderHash,
     members: results.map(m => ({
       id: m.id, name: m.name, version: m.version || '',
       md5: m.md5 || '', sha256: m.sha256 || '',

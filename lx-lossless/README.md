@@ -19,20 +19,20 @@ https://fastly.jsdelivr.net/gh/xiaocheng1993/xiaocheng_YSC@main/lx-lossless/loss
 | 音源 | 无损探测 | 署名 |
 |---|---|---|
 | gdstudio音乐源 | ✅ flac24bit | @author lx-music / @homepage https://github.com/lyswhut/lx-music-desktop |
-| fish_music | ❌ 拉取失败: This operation was aborted | by 大鱼吃小鱼 |
+| fish_music | ✅ flac24bit | by 大鱼吃小鱼 |
 | 墨澜音乐源 | ✅ flac24bit | by 墨澜 |
 | K×H测试 | ❌ 无损探测失败（所有平台）: wy/flac24bit:err:timeout 8000ms | wy/flac24bit:err:timeout 8000ms | wy/flac24bit:err:timeout 8000ms | wy/flac:err:timeout 8000ms | wy/flac:err:timeout 8000ms | wy/flac:err:timeout 8000ms | tx/flac24bit:err:timeout 8000ms | tx/ | by K×H |
 | stellarwave 星澜 | ✅ flac24bit | by 星澜团队 |
-| 念心音源 | ❌ 无损探测失败（所有平台）: wy/flac24bit:unknown mcp.nianxinxz.com | wy/flac24bit:unknown mcp.nianxinxz.com | wy/flac24bit:unknown mcp.nianxinxz.com | wy/flac:unknown mcp.nianxinxz.com | wy/flac:unknown mcp.nianxinxz.com | wy/flac:unknown mcp.nianxinxz.c | by 念心 |
+| 念心音源 | ❌ 拉取失败: This operation was aborted | by 念心 |
 | Hei Music 聚合源 | ✅ flac24bit | by Hei |
 | 杰翔聚合音源 | ✅ flac24bit | by 杰翔 |
 | HYW 音乐源 | ❌ 拉取失败: HTTP 404 | HYWmusic 公益版 |
-| Huibq 音源 | ❌ 拉取失败: fetch failed | Huibq/keep-alive |
+| Huibq 音源 | ❌ 拉取失败: HTTP 404 | Huibq/keep-alive |
 | 长青音源 | ❌ 拉取失败: HTTP 404 | 长青SVIP音源 by 元力菌 |
-| 全豆要聚合源 | ❌ 拉取失败: fetch failed | 全豆要 |
+| 全豆要聚合源 | ❌ 无损探测失败（所有平台）: wy/flac24bit:unknown 175.27.166.236 | wy/flac24bit:unknown 175.27.166.236 | wy/flac24bit:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | wy/flac:unknown 175.27.166.236 | tx/flac24bit: | 全豆要 |
 | HelloWorld 音源 | ✅ flac24bit | by hello world |
 
-通过 6 个，未通过 7 个。未通过的不进入加载器。
+通过 7 个，未通过 6 个。未通过的不进入加载器。
 
 ## 自校验说明
 
