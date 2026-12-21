@@ -119,7 +119,19 @@ async function main() {
   let old = null
   try { old = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8')) } catch (_) {}
 
-  if (old && old.fingerprint === fingerprint) {
+  // 语义化版本号：内容有实质变化才递增。旧 manifest 的 version 是哈希串，首次迁移为 v1.0。
+  function nextVersion(prev) {
+    const m = /^v(\d+)\.(\d+)$/.exec(String(prev || ''))
+    if (!m) return 'v1.0'
+    let major = parseInt(m[1], 10)
+    let minor = parseInt(m[2], 10) + 1
+    if (minor >= 10) { major += 1; minor = 0 }
+    return 'v' + major + '.' + minor
+  }
+
+  const isSemver = v => /^v\d+\.\d+$/.test(String(v || ''))
+  const needMigrate = old && !isSemver(old.version)
+  if (old && old.fingerprint === fingerprint && !needMigrate) {
     console.log('成员状态与哈希无变化，跳过写入（不产生提交）。')
     fs.writeFileSync(path.join(ROOT, 'health.json'), JSON.stringify({
       checked_at: Date.now(), fingerprint, changed: false,
@@ -129,8 +141,9 @@ async function main() {
   }
 
   const manifest = Object.assign({
-    version: fingerprint.slice(0, 8),
+    version: nextVersion(old && old.version),
     generated_at: Date.now(),
+    buildDate: new Date().toISOString().slice(0, 10),
     fingerprint
   }, core)
 

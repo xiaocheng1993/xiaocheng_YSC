@@ -33,16 +33,20 @@ ${transform(m.code)}
   const embedded = {
     generated_at: manifest.generated_at,
     version: manifest.version,
+    buildDate: manifest.buildDate || new Date(manifest.generated_at).toISOString().slice(0, 10),
     members: approved.map(m => ({
       id: m.id, name: m.name, version: m.version, md5: m.md5,
       lossless_ok: m.lossless_ok, bestQuality: m.bestQuality, code: m.code
     }))
   }
 
+  const displayVersion = manifest.version
+  const displayDate = manifest.buildDate || new Date(manifest.generated_at).toISOString().slice(0, 10)
+
   return `/*!
- * @name 无损聚合音源
- * @description 自校验 / 无损优先 / 自动更新（社区公益源，仅学习研究）
- * @version ${manifest.version}
+ * @name 无损聚合音源 ${displayVersion} (${displayDate})
+ * @description 无损优先 / 自校验 / 每日自动更新 - 版本 ${displayVersion} 更新于 ${displayDate}（社区公益源，仅学习研究）
+ * @version ${displayVersion}
  * @author WorkBuddy
  * @homepage https://github.com/${owner}/${repo}
  */
@@ -146,7 +150,8 @@ ${memberBlocks}
         if (ids.length) active = ids
         if (m.version && m.version !== EMBEDDED.version && !alertSent) {
           alertSent = true
-          try { send(E.updateAlert, { version: m.version, description: '检测到新的无损音源版本，建议重新导入以启用最新成员' }) } catch (e) {}
+          var vd = m.buildDate || ''
+          try { send(E.updateAlert, { version: m.version, description: '音源已更新到 ' + m.version + (vd ? ' (' + vd + ')' : '') + '，请重新导入本链接以启用最新版本' }) } catch (e) {}
         }
       } catch (e) {}
     })

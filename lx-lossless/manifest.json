@@ -1,7 +1,8 @@
 {
-  "version": "943bd9e3",
-  "generated_at": 1797547194673,
-  "fingerprint": "943bd9e301eb657ab3d76977e71879478b590a9ed2460f5fe6e413b768a1f370",
+  "version": "v1.0",
+  "generated_at": 1797823931913,
+  "buildDate": "2026-12-21",
+  "fingerprint": "ba46c5a0d8ee7df45146090fc538534a54eb8cdc119f73e495c53241cc43c5aa",
   "quality": [
     "flac24bit",
     "flac"
@@ -19,12 +20,12 @@
       "version": "1.0.1",
       "md5": "36d89e3995490fa4c4f9bf6d937280a7",
       "sha256": "05631b29ff18a4b8688b4464abf0f38952474cd4d8d6c4149c365b0190c7fd28",
-      "lossless_ok": false,
-      "bestQuality": "",
-      "rejectReason": "无损探测失败: flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response",
+      "lossless_ok": true,
+      "bestQuality": "flac24bit",
+      "rejectReason": "",
       "attribution": "@author lx-music / @homepage https://github.com/lyswhut/lx-music-desktop",
-      "url": "https://raw.githubusercontent.com/wangxanshen/lx-music-source/main/gdstudio-source.js",
-      "probeNote": "flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response",
+      "url": "https://gcore.jsdelivr.net/gh/wangxanshen/lx-music-source@main/gdstudio-source.js",
+      "probeNote": "flac24bit:err:This operation was aborted | flac24bit:ext:flac m801.music.126.net",
       "author": "lx-music"
     },
     {
@@ -35,10 +36,10 @@
       "sha256": "33c2a263934bf915f091f5c8d0ec5439e3a40b6274727f41f76bb5b806ec271b",
       "lossless_ok": false,
       "bestQuality": "",
-      "rejectReason": "无损探测失败: flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing",
+      "rejectReason": "无损探测失败: flac24bit:err:timeout 8000ms | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing",
       "attribution": "by 大鱼吃小鱼",
-      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/fish/latest.js",
-      "probeNote": "flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing",
+      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/fish/latest.js",
+      "probeNote": "flac24bit:err:timeout 8000ms | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing",
       "author": "大鱼吃小鱼"
     },
     {
@@ -51,7 +52,7 @@
       "bestQuality": "",
       "rejectReason": "无损探测失败: flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
       "attribution": "by 墨澜",
-      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/molan/latest.js",
+      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/molan/latest.js",
       "probeNote": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
       "author": "白姬9527(2449067834)"
     },
@@ -65,7 +66,7 @@
       "bestQuality": "",
       "rejectReason": "无损探测失败: flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降",
       "attribution": "by K×H",
-      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/kxh/latest.js",
+      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/kxh/latest.js",
       "probeNote": "flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级)",
       "author": "HYW & Koneko"
     },
@@ -79,23 +80,23 @@
       "bestQuality": "",
       "rejectReason": "无损探测失败: flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
       "attribution": "by 星澜团队",
-      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/stellarwave/latest.js",
+      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/stellarwave/latest.js",
       "probeNote": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
       "author": "星澜团队"
     },
     {
       "id": "nianxin",
       "name": "念心音源",
-      "version": "1.0.1",
-      "md5": "839f4a15c6153f00e58386f57851e7b6",
-      "sha256": "6ee20a7ef492bc9be52ef71fbeae7f623b6bd023f333a16df0ac5cc10722c7a1",
+      "version": "",
+      "md5": "",
+      "sha256": "",
       "lossless_ok": false,
       "bestQuality": "",
-      "rejectReason": "无损探测失败: flac24bit:unknown mcp.nianxinxz.com | flac24bit:unknown mcp.nianxinxz.com | flac24bit:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com",
+      "rejectReason": "拉取失败: fetch failed",
       "attribution": "by 念心",
       "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/nianxin/latest.js",
-      "probeNote": "flac24bit:unknown mcp.nianxinxz.com | flac24bit:unknown mcp.nianxinxz.com | flac24bit:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com",
-      "author": "念心小站"
+      "probeNote": "",
+      "author": ""
     },
     {
       "id": "heimusic",
@@ -107,7 +108,7 @@
       "bestQuality": "",
       "rejectReason": "无损探测失败: flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | f",
       "attribution": "by Hei",
-      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/heimusic/latest.js",
+      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/heimusic/latest.js",
       "probeNote": "flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac24bit:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu | flac:err:所有API源均失败:\n念心wy: 念心wy: 歌曲ID不存在\nwwwweb: wwwweb: 歌曲ID不存在\ngdstu",
       "author": "Compile by CatXiaolan"
     },
@@ -121,7 +122,7 @@
       "bestQuality": "",
       "rejectReason": "无损探测失败: flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
       "attribution": "by 杰翔",
-      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/jiexiang/latest.js",
+      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/jiexiang/latest.js",
       "probeNote": "flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID",
       "author": "https://qm.qq.com/cgi-bin/qm/qr?k=dEBGYbmu1lIRp7bAgHFim0W1uDsYl9v5&jump_from=webapi&authKey=fmTG96MhfqDQ5KARA/OvnuWAigCAloClvYhtSiEQd0jQneXmGons54BwlAh1+bUi"
     },
@@ -177,7 +178,7 @@
       "bestQuality": "",
       "rejectReason": "无损探测失败: flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | f",
       "attribution": "全豆要",
-      "url": "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/quandouyao/latest.js",
+      "url": "https://fastly.jsdelivr.net/gh/tfappstore/lx-music-source@main/quandouyao/latest.js",
       "probeNote": "flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP:",
       "author": "全豆要 & Gemini & Toskysun & TZB679 & DeepSeek优化"
     },

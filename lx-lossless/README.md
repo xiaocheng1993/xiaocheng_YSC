@@ -14,16 +14,16 @@ https://fastly.jsdelivr.net/gh/xiaocheng1993/xiaocheng_YSC@main/lx-lossless/loss
 
 导入后勾选启用，并把播放音质设为 **FLAC** 或 **FLAC 24bit**。只暴露无损档位，不会出现 320k / 128k 选项。
 
-## 当前成员（2026-12-17）
+## 当前成员（2026-12-21）
 
 | 音源 | 无损探测 | 署名 |
 |---|---|---|
-| gdstudio音乐源 | ❌ 无损探测失败: flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac24bit:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response | flac:err:Invalid search response | @author lx-music / @homepage https://github.com/lyswhut/lx-music-desktop |
-| fish_music | ❌ 无损探测失败: flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | by 大鱼吃小鱼 |
+| gdstudio音乐源 | ✅ flac24bit | @author lx-music / @homepage https://github.com/lyswhut/lx-music-desktop |
+| fish_music | ❌ 无损探测失败: flac24bit:err:timeout 8000ms | flac24bit:err:wy song id missing | flac24bit:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | flac:err:wy song id missing | by 大鱼吃小鱼 |
 | 墨澜音乐源 | ❌ 无损探测失败: flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | by 墨澜 |
 | K×H测试 | ❌ 无损探测失败: flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac24bit:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降级) | flac:err:所有API均失败 (v1.7.1 已尝试音质降 | by K×H |
 | stellarwave 星澜 | ❌ 无损探测失败: flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac24bit:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | flac:err:无法获取歌曲ID | by 星澜团队 |
-| 念心音源 | ❌ 无损探测失败: flac24bit:unknown mcp.nianxinxz.com | flac24bit:unknown mcp.nianxinxz.com | flac24bit:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com | flac:unknown mcp.nianxinxz.com | by 念心 |
+| 念心音源 | ❌ 拉取失败: fetch failed | by 念心 |
 | Hei Music 聚合源 | ❌ 无损探测失败: flac24bit:err:所有API源均失败:
 念心wy: 念心wy: 歌曲ID不存在
 wwwweb: wwwweb: 歌曲ID不存在
@@ -41,7 +41,7 @@ gdstu | f | by Hei |
 | 全豆要聚合源 | ❌ 无损探测失败: flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | flac24bit:err:所有源均失败: 缺少songId; 溯音163缺少songmid/id; 长青SVIP缺少songId; 念心SVIP: | f | 全豆要 |
 | HelloWorld 音源 | ❌ 无损探测失败: flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | flac24bit:err:所有API均失败(flac24bit) [url:缺少id字段 | resolve-url:缺少id字段 | api:不 | f | by hello world |
 
-通过 0 个，未通过 13 个。未通过的不进入加载器。
+通过 1 个，未通过 12 个。未通过的不进入加载器。
 
 ## 自校验说明
 
