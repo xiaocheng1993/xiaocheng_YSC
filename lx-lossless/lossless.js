@@ -1,7 +1,7 @@
 /*!
- * @name 无损聚合音源 v2.0 (2026-12-21)
- * @description 简洁直连音源 / 每日自动更新（社区公益接口，仅学习研究）
- * @version v2.0
+ * @name 无损聚合音源 v2.1 诊断版 (2026-12-21)
+ * @description 歌名搜索直连 / 全音质档位 / 内置自检弹窗（社区公益接口，仅学习研究）
+ * @version v2.1
  * @author WorkBuddy
  * @homepage https://github.com/xiaocheng1993/xiaocheng_YSC
  */
@@ -12,7 +12,14 @@
   var on = lx.on
   var send = lx.send
 
-  // 返回完整响应对象 {statusCode, headers, body}
+  // ---- 自检弹窗：把真实运行环境与收到的音乐信息弹出来，仅第一次 ----
+  var diagSent = false
+  function diag(msg) {
+    if (diagSent) return
+    diagSent = true
+    try { send(E.updateAlert, { log: String(msg).slice(0, 900) }) } catch (e) {}
+  }
+
   function httpRaw(url, options, timeout) {
     return new Promise(function (resolve, reject) {
       var opt = options || {}
@@ -40,67 +47,55 @@
     try { return JSON.parse(body) } catch (e) { return null }
   }
 
-  function txMid(mi) {
-    return mi && (mi.songmid || mi.mid || mi.strMediaMid || mi.mediaMid ||
-      (typeof mi.id === 'string' && /^[0-9A-Za-z]{10,22}$/.test(mi.id) ? mi.id : '') || '') || ''
-  }
-
-  // ===== 腾讯 QQ：vkeys mid 直取（当前稳定） =====
-  async function fromVkeysTx(mi) {
-    var mid = txMid(mi)
-    if (!mid) throw new Error('无 mid')
-    var word = ((mi.name || '') + ' ' + (mi.singer || '')).trim() || 'music'
-    var url = 'https://api.vkeys.cn/v2/music/tencent?word=' + encodeURIComponent(word) +
-      '&quality=2&mid=' + encodeURIComponent(mid)
-    var data = parse(await http(url, { method: 'GET' }, 8000))
-    var d = data && data.data
-    var u = d && (d.url || (Array.isArray(d) && d[0] && d[0].url))
-    if (!u || !/^https?:\/\//.test(u)) throw new Error('vkeys 无链接')
+  // ===== 腾讯 QQ：歌名搜索拿 mid → 带 mid 取链（零 ID 字段依赖）=====
+  async function txBySearch(mi) {
+    var word = ((mi.name || '') + ' ' + (mi.singer || '')).trim()
+    if (!word) throw new Error('无歌名')
+    var s = parse(await http('https://api.vkeys.cn/v2/music/tencent?word=' +
+      encodeURIComponent(word) + '&quality=2', { method: 'GET' }, 8000))
+    var arr = Array.isArray(s && s.data) ? s.data : (s && s.data ? [s.data] : [])
+    if (!arr.length) throw new Error('搜索无结果')
+    var hit = arr.find(function (d) { return d.song === mi.name }) || arr[0]
+    if (!hit || !hit.mid) throw new Error('搜索无 mid')
+    var d = parse(await http('https://api.vkeys.cn/v2/music/tencent?word=' +
+      encodeURIComponent(word) + '&quality=2&mid=' + encodeURIComponent(hit.mid), { method: 'GET' }, 8000))
+    var u = d && d.data && (d.data.url || (Array.isArray(d.data) && d.data[0] && d.data[0].url))
+    if (!u || !/^https?:/.test(u)) throw new Error('取链无 url')
     return u
   }
 
-  // ===== 腾讯 QQ：官方 vkey 尝试 FLAC（部分歌可取无损） =====
-  async function fromQQOfficial(mi) {
-    var mid = txMid(mi)
-    if (!mid) throw new Error('无 mid')
-    var body = {
-      req_0: { module: 'vkey.GetVkeyServer', method: 'CgiGetVkey', param: {
-        filename: ['F000' + mid + '.flac'], guid: '10000', songmid: [mid],
-        songtype: [0], uin: '0', loginflag: 1, platform: '20'
-      } },
-      comm: { uin: '0', format: 'json', ct: 24, cv: 0 }
+  // 若 musicInfo 自带 mid，可直接取链（更快）；失败则回退到歌名搜索
+  async function fromTx(mi) {
+    var mid = mi && (mi.songmid || mi.mid || mi.strMediaMid || mi.mediaMid)
+    if (mid) {
+      try {
+        var word = ((mi.name || '') + ' ' + (mi.singer || '')).trim() || 'music'
+        var d = parse(await http('https://api.vkeys.cn/v2/music/tencent?word=' +
+          encodeURIComponent(word) + '&quality=2&mid=' + encodeURIComponent(mid), { method: 'GET' }, 8000))
+        var u = d && d.data && (d.data.url || (Array.isArray(d.data) && d.data[0] && d.data[0].url))
+        if (u && /^https?:/.test(u)) return u
+      } catch (e) {}
     }
-    var data = parse(await http('https://u.y.qq.com/cgi-bin/musicu.fcg', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Referer': 'https://y.qq.com/' },
-      body: JSON.stringify(body)
-    }, 8000))
-    var k = data && data.req_0 && data.req_0.data
-    var info = k && k.midurlinfo && k.midurlinfo[0]
-    if (!info || !info.purl || !/\.flac/i.test(info.purl)) throw new Error('官方无 FLAC')
-    return info.purl
+    return txBySearch(mi)
   }
 
-  // ===== 网易云：官方 outer/url（歌名搜索 → id → 取链） =====
-  async function wyId(mi) {
+  // ===== 网易云：歌名搜索拿 id → outer/url 取链 =====
+  async function fromWy(mi) {
     var id = mi && (mi.songId || mi.id || mi.musicId)
-    if (id && /^\d+$/.test(String(id))) return String(id)
-    var word = ((mi && mi.name || '') + ' ' + (mi && mi.singer || '')).trim()
-    if (!word) throw new Error('无关键词')
-    var data = parse(await http('https://music.163.com/api/search/get/web?s=' +
-      encodeURIComponent(word) + '&type=1&limit=1&offset=0', { method: 'GET' }, 8000))
-    var songs = data && data.result && data.result.songs
-    if (!songs || !songs.length) throw new Error('网易搜索无结果')
-    return String(songs[0].id)
-  }
-  async function fromNetease(mi) {
-    var id = await wyId(mi)
-    var resp = await httpRaw('https://music.163.com/song/media/outer/url?id=' + id + '.mp3',
-      { method: 'GET' }, 8000)
+    if (!id || !/^\d+$/.test(String(id))) {
+      var word = ((mi && mi.name || '') + ' ' + (mi && mi.singer || '')).trim()
+      if (!word) throw new Error('无关键词')
+      var s = parse(await http('https://music.163.com/api/search/get/web?s=' +
+        encodeURIComponent(word) + '&type=1&limit=1&offset=0', { method: 'GET' }, 8000))
+      var songs = s && s.result && s.result.songs
+      if (!songs || !songs.length) throw new Error('网易搜索无结果')
+      id = songs[0].id
+    }
+    var resp = await httpRaw('https://music.163.com/song/media/outer/url?id=' + id + '.mp3', { method: 'GET' }, 8000)
     var sc = resp.statusCode || 0
     var loc = resp.headers && (resp.headers.location || resp.headers.Location)
-    if (loc && /^https?:\/\//.test(loc)) return loc
-    if (sc >= 200 && sc < 300 && typeof resp.body === 'string' && /^https?:\/\//.test(resp.body)) return resp.body.trim()
-    // 有些宿主自动跟随跳转，body 直接是音频
+    if (loc && /^https?:/.test(loc)) return loc
+    if (sc >= 200 && sc < 300 && typeof resp.body === 'string' && /^https?:/.test(resp.body)) return resp.body.trim()
     if (sc >= 200 && sc < 300) return 'https://music.163.com/song/media/outer/url?id=' + id + '.mp3'
     throw new Error('网易无链接')
   }
@@ -108,15 +103,22 @@
   async function getUrl(data) {
     var source = data.source
     var mi = data.info && data.info.musicInfo
+    // 自检：弹窗显示洛雪真实传入的数据
+    var fields = ''
+    try {
+      fields = Object.keys(mi || {}).map(function (k) {
+        return k + '=' + String(mi[k]).slice(0, 30)
+      }).join('; ').slice(0, 600)
+    } catch (e) { fields = '(字段读取失败)' }
+    diag('【音源自检 v2.1】\n环境=' + lx.env + ' API=' + lx.version +
+      '\n平台=' + source + ' 音质=' + (data.info && data.info.type) +
+      '\n歌名=' + (mi && mi.name) + ' 歌手=' + (mi && mi.singer) +
+      '\n真实字段:\n' + (fields || '(空)'))
+
     if (!mi) throw new Error('无音乐信息')
-    var tries = source === 'tx' ? [fromQQOfficial, fromVkeysTx]
-      : source === 'wy' ? [fromNetease] : []
-    if (!tries.length) throw new Error('不支持的平台: ' + source)
-    var lastErr = null
-    for (var i = 0; i < tries.length; i++) {
-      try { return await tries[i](mi) } catch (e) { lastErr = e }
-    }
-    throw lastErr || new Error('暂无可用音源')
+    if (source === 'tx') return fromTx(mi)
+    if (source === 'wy') return fromWy(mi)
+    throw new Error('不支持的平台: ' + source)
   }
 
   on(E.request, function (data) {
@@ -127,8 +129,8 @@
   send(E.inited, {
     openDevTools: false,
     sources: {
-      wy: { name: '无损·网易云', type: 'music', actions: ['musicUrl'], qualitys: ['flac', 'flac24bit'] },
-      tx: { name: '无损·企鹅QQ', type: 'music', actions: ['musicUrl'], qualitys: ['flac', 'flac24bit'] }
+      wy: { name: '无损·网易云', type: 'music', actions: ['musicUrl'], qualitys: ['128k', '320k', 'flac', 'flac24bit'] },
+      tx: { name: '无损·企鹅QQ', type: 'music', actions: ['musicUrl'], qualitys: ['128k', '320k', 'flac', 'flac24bit'] }
     }
   })
 })()
