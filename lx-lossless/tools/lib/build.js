@@ -141,7 +141,9 @@ ${memberBlocks}
         qualitys: qs
       }
     }
-    send(E.inited, { sources: sources })
+    // 关键：洛雪要求 inited 必须带 status:true 表示初始化成功，否则客户端判定音源加载失败，
+    // 不注册任何平台 → 表现为“全平台失效”。沙箱若不检查 status会误判为正常。
+    send(E.inited, { status: true, sources: sources, openDevTools: false })
   }
   // 某平台按档位优先级排序的候选成员（只取声明了该平台无损的成员）
   function membersFor(data, caps) {
