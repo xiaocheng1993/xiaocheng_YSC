@@ -109,32 +109,44 @@ async function classifyAudio(url, timeoutMs) {
   return { lossless: false, how: 'unknown' }
 }
 
-// 关键点：absolute 不要传空字符串字段。很多源用 hash ?? songmid ?? id 取值，
-// 空字符串 "" 不会被 ?? 跳过，会被当成有效 ID，导致误判“无ID”或取错链。
-// 因此只拷贝 sample 中真实存在的字段。
-function buildMusicInfo(sample, platform, timeoutMs) {
-  const ids = (sample && sample.ids && sample.ids[platform]) || {}
-  const base = { name: sample.name, singer: sample.singer, album: sample.album || '' }
-  for (const k of ['songmid', 'songId', 'songid', 'mid', 'id', 'hash', 'mediaMid',
-    'strMediaMid', 'media_mid', 'albumId', 'rid', 'strMediaMid']) {
-    if (ids[k] !== undefined && ids[k] !== null && ids[k] !== '') base[k] = ids[k]
+// 模拟洛雪真实流程：先 musicSearch 拿到带 songmid/songId 的 musicInfo，再取 musicUrl。
+async function searchMusicInfo(handler, sample, timeoutMs) {
+  const base = {
+    name: sample.name, singer: sample.singer,
+    songmid: sample.songmid || '', songId: sample.songId || '', id: sample.id || '',
+    hash: '', albumId: '', album: ''
   }
-  // 若该平台没有预置 ID，尝试用源的 musicSearch 补一个（也只在拿到真实值时才写入）
-  if (!base.songmid && !base.songId && !base.hash && !base.id) {
-    return base
-  }
+  if (!handler) return base
+  try {
+    const res = await withTimeout(Promise.resolve(handler({
+      source: 'wy', action: 'musicSearch',
+      keyword: sample.name + ' ' + sample.singer, page: 1, limit: 10
+    })), Math.min(timeoutMs, 6000), 'musicSearch')
+    let list = Array.isArray(res) ? res
+      : (res && Array.isArray(res.list)) ? res.list
+      : (res && Array.isArray(res.songs)) ? res.songs
+      : (res && res.data && Array.isArray(res.data.list)) ? res.data.list : null
+    if (list && list.length) {
+      const hit = list.find(x => x && (x.name || '').indexOf(sample.name) >= 0) || list[0]
+      return Object.assign({}, hit, base, {
+        songmid: hit.songmid || hit.mid || base.songmid,
+        songId: hit.songId || hit.songid || hit.id || base.songId,
+        id: hit.id || hit.songId || base.id,
+        hash: hit.hash || base.hash,
+        albumId: hit.albumId || base.albumId
+      })
+    }
+  } catch (e) {}
   return base
 }
 
-// 探测某个平台 + 某个档位能否取到真无损
-async function probeQuality(handler, samples, quality, timeoutMs, platform) {
-  platform = platform || 'wy'
+async function probeQuality(handler, samples, quality, timeoutMs) {
   const notes = []
   for (const sample of samples) {
     if (!handler) return { ok: false, note: 'no-handler' }
-    const musicInfo = buildMusicInfo(sample, platform, timeoutMs)
+    const musicInfo = await searchMusicInfo(handler, sample, timeoutMs)
     const data = {
-      source: platform,
+      source: 'wy',
       action: 'musicUrl',
       info: { type: quality, musicInfo }
     }
@@ -142,21 +154,16 @@ async function probeQuality(handler, samples, quality, timeoutMs, platform) {
       const result = await withTimeout(Promise.resolve(handler(data)), timeoutMs)
       if (typeof result === 'string' && /^https?:\/\//.test(result)) {
         const cls = await classifyAudio(result, timeoutMs)
-        notes.push(platform + '/' + quality + ':' + cls.how + ' ' + shortUrl(result))
-        if (cls.lossless) return { ok: true, note: notes.join(' | '), url: result, how: cls.how, platform, quality }
+        notes.push(quality + ':' + cls.how + ' ' + shortUrl(result))
+        if (cls.lossless) return { ok: true, note: notes.join(' | '), url: result, how: cls.how }
       } else {
-        notes.push(platform + '/' + quality + ':no-url:' + String(result).slice(0, 40))
+        notes.push(quality + ':no-url:' + String(result).slice(0, 40))
       }
     } catch (e) {
-      notes.push(platform + '/' + quality + ':err:' + String(e && e.message || e).slice(0, 60))
+      notes.push(quality + ':err:' + String(e && e.message || e).slice(0, 60))
     }
   }
   return { ok: false, note: notes.join(' | ') || 'no-sample' }
-}
-
-// 兼容旧调用：默认 wy 平台
-async function probeQualityLegacy(handler, samples, quality, timeoutMs) {
-  return probeQuality(handler, samples, quality, timeoutMs, 'wy')
 }
 
 function withTimeout(promise, ms) {
@@ -168,4 +175,4 @@ function withTimeout(promise, ms) {
 
 function shortUrl(u) { try { return new URL(u).host } catch (_) { return String(u).slice(0, 40) } }
 
-module.exports = { loadSource, classifyAudio, probeQuality, probeQualityLegacy, buildMusicInfo, withTimeout, lxFetch }
+module.exports = { loadSource, classifyAudio, probeQuality, withTimeout, lxFetch }
