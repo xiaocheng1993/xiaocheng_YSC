@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: 拉取候选源并实测无损
+      - name: 同步上游音源并校验
         working-directory: lx-lossless
         run: node tools/update.js
 
