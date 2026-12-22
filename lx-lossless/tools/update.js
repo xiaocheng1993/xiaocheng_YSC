@@ -1,6 +1,6 @@
 'use strict'
-// 每日维护 v3.1：同步三个经实测可用的社区音源，各自独立导入、互为备用。
-// 只有结构校验通过的新版本才会覆盖本地文件；任一源失败不影响其他源。
+// 每日维护 v4.0：同步三条上游音源原件到 sources/，再合并生成单一 lossless.js。
+// 只有结构校验通过的新版本才会覆盖；任一源失败不影响其他源，合并器沿用上一版原件。
 const fs = require('fs')
 const path = require('path')
 const cp = require('child_process')
@@ -12,7 +12,7 @@ const DANGER = /shutdown|process\.exit|child_process|require\(['"]fs['"]\)|new F
 
 const TARGETS = [
   {
-    file: 'lossless.js',
+    file: 'sources/jiexiang.js',
     key: 'jiexiang',
     name: '杰翔聚合音源',
     min: 20000,
@@ -22,7 +22,7 @@ const TARGETS = [
     ]
   },
   {
-    file: 'fish.js',
+    file: 'sources/fish.js',
     key: 'fish',
     name: 'fish_music',
     min: 100000,
@@ -34,7 +34,7 @@ const TARGETS = [
     ]
   },
   {
-    file: 'xinglan.js',
+    file: 'sources/xinglan.js',
     key: 'xinglan',
     name: '星澜聚合音源',
     min: 20000,
@@ -71,8 +71,8 @@ async function fetchOne(t) {
       try {
         const code = fs.readFileSync(tmp, 'utf8')
         const err = validate(code, t)
-        if (!err) { fs.unlinkSync(tmp); return { ok: true, code, url } }
         fs.unlinkSync(tmp)
+        if (!err) return { ok: true, code, url }
         return { ok: false, err: err, url }
       } catch (e) {
         try { fs.unlinkSync(tmp) } catch (_) {}
@@ -88,7 +88,7 @@ async function main() {
   const health = {
     checked_at: Date.now(),
     checked_date: new Date().toISOString().slice(0, 10),
-    source: 'v3.1-multi-source',
+    source: 'v4.0-merged',
     sources: {},
     all_ok: true,
     note: ''
@@ -101,7 +101,7 @@ async function main() {
     if (!got.ok) {
       health.sources[t.key] = { ok: false, file: t.file, error: got.err }
       health.all_ok = false
-      console.log(t.name + ' 同步失败：' + got.err + '（保留当前文件）')
+      console.log(t.name + ' 同步失败：' + got.err + '（保留当前原件）')
       continue
     }
     const hash = crypto.createHash('sha256').update(got.code).digest('hex')
@@ -111,29 +111,33 @@ async function main() {
     if (changed) fs.writeFileSync(localPath, got.code)
     const vm = got.code.match(/@version\s+v?([\d.]+)/)
     health.sources[t.key] = {
-      ok: true,
-      file: t.file,
-      changed,
-      version: vm ? vm[1] : '',
-      size: got.code.length,
-      sha256: hash,
-      upstream: got.url
+      ok: true, file: t.file, changed,
+      version: vm ? vm[1] : '', size: got.code.length, sha256: hash, upstream: got.url
     }
     manifest.upstreams[t.key] = {
-      file: t.file,
-      name: t.name,
-      version: vm ? vm[1] : '',
-      sha256: hash,
-      source: got.url
+      file: t.file, name: t.name, version: vm ? vm[1] : '', sha256: hash, source: got.url
     }
     console.log(t.name + ' ' + (changed ? '已更新' : '无变化') + ' sha256=' + hash.slice(0, 12))
   }
 
-  manifest.version = 'v3.1'
+  // 重新合并（无论上游是否变化，保证产物与原件一致）
+  try {
+    cp.execFileSync(process.execPath, [path.join(__dirname, 'merge.js')], { cwd: ROOT, encoding: 'utf8' })
+    const merged = fs.readFileSync(path.join(ROOT, 'lossless.js'), 'utf8')
+    if (!/犬子无损聚合/.test(merged) || merged.length < 100000) throw new Error('合并产物校验失败')
+    health.merged = { ok: true, size: Buffer.byteLength(merged), sha256: crypto.createHash('sha256').update(merged).digest('hex') }
+    console.log('合并完成 sha256=' + health.merged.sha256.slice(0, 12))
+  } catch (e) {
+    health.merged = { ok: false, error: e.message }
+    health.all_ok = false
+    console.log('合并失败：' + e.message + '（保留上一版 lossless.js）')
+  }
+
+  manifest.version = 'v4.0'
   manifest.generated_at = Date.now()
   manifest.buildDate = new Date().toISOString().slice(0, 10)
   fs.writeFileSync(path.join(ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
-  health.note = health.all_ok ? '三个音源均已同步' : '部分音源同步失败，已保留上一版可用文件'
+  health.note = health.all_ok ? '三条音源已同步并合并为单一入口' : '部分环节失败，已保留上一版可用文件'
   fs.writeFileSync(path.join(ROOT, 'health.json'), JSON.stringify(health, null, 2) + '\n')
   return health
 }

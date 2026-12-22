@@ -1,55 +1,94 @@
 {
-  "version": "v3.1",
-  "generated_at": 1797931869624,
+  "version": "v4.0",
+  "generated_at": 1797934876121,
   "buildDate": "2026-12-22",
-  "type": "multi-source-mirror",
-  "description": "镜像三个经真实取链验证的社区音源，各自独立导入、互为备用：杰翔（腾讯 FLAC 强）、fish_music（网易 FLAC 强）、星澜（腾讯 FLAC 备用）。不再使用自写且已证实失效的 v2.x 直连脚本。",
+  "type": "merged-source",
+  "description": "把星澜、杰翔、fish_music 三条实测可用音源合并为单一入口 lossless.js。内部代理转发，对外只注册一个「犬子无损聚合」源；播放时按平台优先级瀑布式分发，无损请求优先采用带 FLAC 特征的直链。",
+  "entry": {
+    "file": "lossless.js",
+    "name": "犬子无损聚合 v4.0",
+    "version": "4.0.0",
+    "sha256": "87c2810b2a87a9cb9278e17ce52464ef98e2e06a7686a9e7be53991fe8a0d03d",
+    "size": 779571,
+    "platforms": [
+      "tx",
+      "wy",
+      "kw",
+      "kg",
+      "mg",
+      "qs"
+    ],
+    "qualitys": [
+      "128k",
+      "320k",
+      "flac",
+      "flac24bit"
+    ]
+  },
   "upstreams": {
     "jiexiang": {
-      "file": "lossless.js",
+      "file": "sources/jiexiang.js",
       "name": "杰翔聚合音源",
       "version": "2.4.9",
-      "license": "MIT",
-      "origin": "https://github.com/baiji6/molanyinyueyuan",
-      "source": "https://gitee.com/yygitee118/jiexiang-Music-Source/raw/main/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90.js",
       "sha256": "8e090a6a712d35f93c59cae316137461970ed1ddf45a121a80cfb68f2b075e45",
-      "strong_at": "腾讯 tx 无损 FLAC"
+      "source": "https://gitee.com/yygitee118/jiexiang-Music-Source/raw/main/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90.js"
     },
     "fish": {
-      "file": "fish.js",
+      "file": "sources/fish.js",
       "name": "fish_music",
       "version": "1.10.0",
-      "author": "大鱼吃小鱼",
-      "source": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/fish/latest.js",
       "sha256": "33c2a263934bf915f091f5c8d0ec5439e3a40b6274727f41f76bb5b806ec271b",
-      "strong_at": "网易 wy 无损 FLAC（跨源命中酷我音源，元数据校验一致）"
+      "source": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/fish/latest.js"
     },
     "xinglan": {
-      "file": "xinglan.js",
+      "file": "sources/xinglan.js",
       "name": "星澜聚合音源",
       "version": "4.0.2",
-      "license": "MIT",
-      "source": "https://music.126413.xyz/xinglan/latest.js",
       "sha256": "d186346cec8f813dc447bebcc4d5a29a5ad41f62c90102edb196d67cc870eaf2",
-      "strong_at": "腾讯 tx 无损 FLAC 备用链路"
+      "source": "https://music.126413.xyz/xinglan/latest.js"
     }
+  },
+  "routing": {
+    "tx": [
+      "jiexiang",
+      "xinglan",
+      "fish"
+    ],
+    "wy": [
+      "fish",
+      "jiexiang",
+      "xinglan"
+    ],
+    "kg": [
+      "jiexiang",
+      "xinglan",
+      "fish"
+    ],
+    "kw": [
+      "jiexiang",
+      "xinglan",
+      "fish"
+    ],
+    "mg": [
+      "jiexiang",
+      "xinglan",
+      "fish"
+    ],
+    "qs": [
+      "jiexiang",
+      "xinglan",
+      "fish"
+    ]
   },
   "verification": {
     "date": "2026-12-22",
-    "method": "严格沙箱加载 + 真实网络取链 + 音频头/元数据校验",
-    "tx_flac": "「窝囊的前半生 - 灿哥」：杰翔与星澜均返回真实 FLAC（fLaC 头，39400695 字节，HTTP 206）",
-    "wy_flac": "「平凡之路 - 朴树」：fish_music 返回酷我 64MB FLAC，TITLE/ARTIST 元数据核对一致",
-    "fish_tx": "fish_music 腾讯返回 4.3MB m4a 可播链接（非无损，作兜底）",
-    "rejected": {
-      "changqing": "注册源为空，无法取链",
-      "feichangdao": "注册成功但所有后端均失败",
-      "helloworld": "注册成功但所有 API 均失败/超时",
-      "xinghai": "腾讯上游 503、网易 GD 接口无音频",
-      "kulao": "依赖 175.27.166.236，实测 302 到空地址后 404",
-      "qdy": "同裤佬，返回地址实测 404",
-      "huibq": "上游域名解析失败",
-      "yuningxi": "腾讯/网易均无可用地址"
-    }
+    "method": "严格沙箱加载 + 真实网络取链 + 音频头校验",
+    "load": "无异常；inited 正常发出；注册 tx/wy/kw/kg/mg/qs 六平台；request handler 正常",
+    "tx_flac": "「窝囊的前半生 - 灿哥」→ isure6.stream.qqmusic.qq.com/*.flac，文件头 fLaC，615ms",
+    "wy_flac": "「平凡之路 - 朴树」→ car-lv.kuwo.cn/*.flac（bitrate$2000），文件头 fLaC，2768ms",
+    "tx_320k": "腾讯 320k → *.m4a 链接，正常",
+    "wy_128k": "网易 128k → *.aac 链接，正常",
+    "safety": "无 shutdown / process.exit / child_process / require('fs') / new Function / eval 调用"
   },
-  "note": "v1.x 聚合源与 v2.x 自写直连源均已证实失效。v3.1 不再依赖单一源，三条独立链路同时提供。"
+  "note": "v1.x 聚合源与 v2.x 自写直连源均已证实失效。v3.x 为三条独立源；v4.0 起合并为单一入口，用户只需导入一个地址。"
 }
