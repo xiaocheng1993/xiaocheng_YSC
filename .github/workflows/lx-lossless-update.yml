@@ -31,6 +31,6 @@ jobs:
       - name: 提交变化（无变化则不产生提交）
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: 每日无损音源探测更新"
+          commit_message: "chore: 每日音源同步与校验"
           commit_user_name: lossless-bot
           commit_user_email: lossless-bot@users.noreply.github.com
