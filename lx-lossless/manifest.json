@@ -1,28 +1,24 @@
 {
-  "version": "v2.1",
-  "generated_at": 1766320000000,
-  "buildDate": "2026-12-21",
-  "type": "direct",
-  "description": "自包含直连音源：不依赖聚合源，直接调用当前可用的公益/官方接口取链。TX 走 vkeys+QQ官方vkey，网易走官方 outer/url。每日仅健康检查接口，不重建 lossless.js。",
-  "backends": [
-    {
-      "platform": "tx",
-      "name": "vkeys 直取",
-      "endpoint": "https://api.vkeys.cn/v2/music/tencent",
-      "note": "mid 直接取链，稳定返回可播 mp3"
-    },
-    {
-      "platform": "tx",
-      "name": "QQ 官方 vkey",
-      "endpoint": "https://u.y.qq.com/cgi-bin/musicu.fcg",
-      "note": "尝试 FLAC，部分歌可取无损，失败回退 vkeys"
-    },
-    {
-      "platform": "wy",
-      "name": "网易官方 outer/url",
-      "endpoint": "https://music.163.com/song/media/outer/url",
-      "note": "歌名搜索取 id，302 跳转到 126.net 可播链接"
-    }
-  ],
-  "note": "v2.1 诊断版：TX 改为歌名搜索两步链（零ID字段依赖），全音质档位注册，内置自检弹窗显示洛雪真实传入数据。v2.0 起改为直连架构。旧的聚合源(v1.x)因依赖的第三方后端集中失效而全平台不可用，已弃用。"
+  "version": "v3.0",
+  "generated_at": 1797912073691,
+  "buildDate": "2026-12-22",
+  "type": "mirrored-community-source",
+  "description": "改为镜像并每日同步经过实测的社区维护音源（杰翔聚合音源 v2.4.9，MIT），不再使用自写且已证实失效的 v2.x 直连脚本。导入地址保持不变。",
+  "upstream": {
+    "name": "杰翔聚合音源",
+    "version": "2.4.9",
+    "update": "2026-12-16",
+    "license": "MIT",
+    "origin": "https://github.com/baiji6/molanyinyueyuan",
+    "url": "https://gitee.com/yygitee118/jiexiang-Music-Source/raw/main/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+  },
+  "sha256": "8e090a6a712d35f93c59cae316137461970ed1ddf45a121a80cfb68f2b075e45",
+  "platforms": ["tx", "wy", "kw", "kg", "mg"],
+  "verification": {
+    "date": "2026-12-22",
+    "tx_flac": "实测歌曲「窝囊的前半生 - 灿哥」返回真实 FLAC 文件（fLaC 文件头，39.4 MB，HTTP 206 可分段播放）",
+    "wy": "实测「平凡之路 - 朴树」返回可播放 126.net 链接",
+    "sandbox": "严格沙箱加载无异常，inited 正常发出，request handler 已注册"
+  },
+  "note": "v1.x 聚合源与 v2.x 自写直连源均已证实失效：v2.1 使用的 vkeys geturl 接口当前整体返回 503，QQ 官方 vkey 对付费歌曲返回空 purl。v3.0 直接采用社区持续维护且实测可用的版本。"
 }

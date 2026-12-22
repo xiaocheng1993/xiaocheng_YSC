@@ -1,55 +1,105 @@
 'use strict'
-// 每日维护：健康检查 v2.0 音源依赖的接口是否仍可用，写入 health.json。
-// 重要：不再重新生成 lossless.js —— v2.0 是逐行验证过的干净直连源，
-// 之前的“拉聚合源→探测→重建”会把可靠性差的聚合源重新内联进来，导致全平台失效。
+// 每日维护 v3.x：
+// 1) 从上游 Gitee 拉取社区维护的杰翔聚合音源（MIT，实测可用）
+// 2) 结构校验 + 安全扫描，通过后才覆盖本地 lossless.js
+// 3) 更新 manifest.json / health.json，由 workflow 自动提交
+// 与 v2.x 不同：不再使用自写直连脚本，也不再依赖已失效的 vkeys geturl 接口。
 const fs = require('fs')
 const path = require('path')
 const cp = require('child_process')
+const crypto = require('crypto')
+const os = require('os')
 
 const ROOT = path.resolve(__dirname, '..')
-const MID = '003aAYrm3GE0Ac' // 稻香，作为腾讯健康探针
-const NID = '3381542797'     // 网易探针 id
+const UPSTREAM = 'https://gitee.com/yygitee118/jiexiang-Music-Source/raw/main/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90.js'
+const DANGER = /shutdown|process\.exit|child_process|require\(['"]fs['"]\)|new Function|eval\(/
 
-function curl(url, timeout) {
+function curl(url, args, timeout) {
   return new Promise(resolve => {
-    cp.execFile('curl', ['-sS', '-m', String(timeout || 10), '-o', '/dev/null', '-w', '%{http_code}', url],
-      { maxBuffer: 1024 * 100 }, (e, out) => resolve(String(out || '').trim()))
+    const a = ['-sS', '-f', '-L', '-m', String(timeout || 30)].concat(args || []).concat([url])
+    cp.execFile('curl', a, { maxBuffer: 2 * 1024 * 1024 }, (e, out) => resolve({ ok: !e, out: String(out || '') }))
   })
+}
+
+function validate(code) {
+  if (!code || code.length < 20000 || code.length > 800000) return '文件大小异常'
+  if (!/EVENT_NAMES/.test(code)) return '缺少 EVENT_NAMES'
+  if (!/inited/.test(code)) return '缺少 inited 事件'
+  if (!/request/.test(code)) return '缺少 request 事件'
+  if (!/@version\s+[\d.]+/.test(code)) return '缺少版本声明'
+  if (DANGER.test(code)) return '安全扫描发现危险调用'
+  return null
 }
 
 async function main() {
   const started = new Date()
-  console.log('== 音源每日健康检查 ' + started.toISOString() + ' ==')
+  console.log('== 每日音源同步 ' + started.toISOString() + ' ==')
 
-  // 腾讯：vkeys 取链接口
-  const txCode = await curl('https://api.vkeys.cn/v2/music/tencent?word=' +
-    encodeURIComponent('稻香') + '&quality=2&mid=' + MID, 12)
-  const txOk = txCode === '200'
-
-  // 网易：官方 outer/url 接口（302 或 200 都算可用）
-  const wyCode = await curl('https://music.163.com/song/media/outer/url?id=' + NID + '.mp3', 12)
-  const wyOk = wyCode === '302' || wyCode === '200'
-
+  const tmp = path.join(os.tmpdir(), 'lx_jiexiang_' + Date.now() + '.js')
+  const got = await curl(UPSTREAM, ['-o', tmp], 30)
   const health = {
     checked_at: Date.now(),
-    source: 'v2.0-direct',
+    checked_date: new Date().toISOString().slice(0, 10),
+    source: 'v3.x-mirrored-jiexiang',
     checks: {
-      tx_vkeys: { ok: txOk, http: txCode },
-      wy_outer: { ok: wyOk, http: wyCode }
+      upstream_reachable: { ok: got.ok, http: got.ok ? 200 : 0 }
     },
-    all_ok: txOk && wyOk,
-    note: txOk && wyOk ? '全部接口正常' : '部分接口异常，请检查 health.json'
+    all_ok: false,
+    note: ''
   }
-  fs.writeFileSync(path.join(ROOT, 'health.json'), JSON.stringify(health, null, 2) + '\n')
-  console.log('TX:', txOk ? '正常' : '异常(' + txCode + ')', '| 网易:', wyOk ? '正常' : '异常(' + wyCode + ')')
 
-  // 即使接口异常也不改 lossless.js：避免自动更新把可用源改坏。
-  // 异常只体现在 health.json，供人工查看决定是否需要更换接口。
+  if (!got.ok) {
+    health.note = '上游不可达，保留当前 lossless.js 不覆盖'
+    fs.writeFileSync(path.join(ROOT, 'health.json'), JSON.stringify(health, null, 2) + '\n')
+    console.log('上游拉取失败，跳过覆盖')
+    return health
+  }
+
+  const code = fs.readFileSync(tmp, 'utf8')
+  fs.unlinkSync(tmp)
+  const err = validate(code)
+  if (err) {
+    health.checks.structure = { ok: false, detail: err }
+    health.note = '上游文件校验失败（' + err + '），保留当前版本'
+    fs.writeFileSync(path.join(ROOT, 'health.json'), JSON.stringify(health, null, 2) + '\n')
+    console.log('校验失败：' + err)
+    return health
+  }
+
+  health.checks.structure = { ok: true }
+  const hash = crypto.createHash('sha256').update(code).digest('hex')
+  const localPath = path.join(ROOT, 'lossless.js')
+  const old = fs.existsSync(localPath) ? fs.readFileSync(localPath, 'utf8') : ''
+  const changed = old !== code
+
+  if (changed) {
+    fs.writeFileSync(localPath, code)
+    const vMatch = code.match(/@version\s+([\d.]+)/)
+    const uMatch = code.match(/@update\s+([\d-]+)/)
+    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'))
+    manifest.version = 'v3.0'
+    manifest.generated_at = Date.now()
+    manifest.buildDate = new Date().toISOString().slice(0, 10)
+    manifest.sha256 = hash
+    if (manifest.upstream) {
+      if (vMatch) manifest.upstream.version = vMatch[1]
+      if (uMatch) manifest.upstream.update = uMatch[1]
+    }
+    fs.writeFileSync(path.join(ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+    console.log('已同步上游新版本 ' + (vMatch ? vMatch[1] : '?') + ' sha256=' + hash.slice(0, 12))
+  } else {
+    console.log('上游无变化，保持当前版本 sha256=' + hash.slice(0, 12))
+  }
+
+  health.checks.synced = { ok: true, changed, sha256: hash }
+  health.all_ok = true
+  health.note = changed ? '已同步上游最新版本' : '上游无变化，当前版本可用'
+  fs.writeFileSync(path.join(ROOT, 'health.json'), JSON.stringify(health, null, 2) + '\n')
   return health
 }
 
 main().then(h => {
-  console.log('RESULT ' + JSON.stringify({ all_ok: h.all_ok }))
+  console.log('RESULT ' + JSON.stringify({ all_ok: h.all_ok, note: h.note }))
   process.exit(0)
 }).catch(e => {
   console.error('FATAL ' + (e && e.stack || e))

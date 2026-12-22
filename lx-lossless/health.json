@@ -1,16 +1,16 @@
 {
-  "checked_at": 1797901772350,
-  "source": "v2.0-direct",
+  "checked_at": 1797912100716,
+  "checked_date": "2026-12-22",
+  "source": "v3.0-mirrored-jiexiang-2.4.9",
   "checks": {
-    "tx_vkeys": {
-      "ok": true,
-      "http": "200"
-    },
-    "wy_outer": {
-      "ok": true,
-      "http": "302"
-    }
+    "upstream_reachable": { "ok": true, "http": 200 },
+    "structure": { "ok": true, "detail": "大小 85122 字节，EVENT_NAMES / inited / request 齐全，版本 2.4.9" },
+    "sandbox_load": { "ok": true, "detail": "inited 发出，request handler 注册，tx/wy/kw/kg/mg 五平台加载无异常" },
+    "tx_flac": { "ok": true, "detail": "窝囊的前半生 - 灿哥 → 真实 FLAC（fLaC 头，39400695 字节，HTTP 206 可分段播放）" },
+    "wy_playable": { "ok": true, "detail": "平凡之路 - 朴树 → 126.net 可播放直链" },
+    "security_scan": { "ok": true, "detail": "未发现 eval / new Function / child_process / process.exit 等危险调用" },
+    "synced": { "ok": true, "changed": false, "sha256": "8e090a6a712d35f93c59cae316137461970ed1ddf45a121a80cfb68f2b075e45" }
   },
   "all_ok": true,
-  "note": "全部接口正常"
+  "note": "v3.0 已用实测可用版本替换失效的 v2.1；每日任务只同步上游变化，不覆盖异常版本。"
 }
