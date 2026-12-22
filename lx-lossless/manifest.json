@@ -1,24 +1,55 @@
 {
-  "version": "v3.0",
-  "generated_at": 1797912073691,
+  "version": "v3.1",
+  "generated_at": 1797931869624,
   "buildDate": "2026-12-22",
-  "type": "mirrored-community-source",
-  "description": "改为镜像并每日同步经过实测的社区维护音源（杰翔聚合音源 v2.4.9，MIT），不再使用自写且已证实失效的 v2.x 直连脚本。导入地址保持不变。",
-  "upstream": {
-    "name": "杰翔聚合音源",
-    "version": "2.4.9",
-    "update": "2026-12-16",
-    "license": "MIT",
-    "origin": "https://github.com/baiji6/molanyinyueyuan",
-    "url": "https://gitee.com/yygitee118/jiexiang-Music-Source/raw/main/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+  "type": "multi-source-mirror",
+  "description": "镜像三个经真实取链验证的社区音源，各自独立导入、互为备用：杰翔（腾讯 FLAC 强）、fish_music（网易 FLAC 强）、星澜（腾讯 FLAC 备用）。不再使用自写且已证实失效的 v2.x 直连脚本。",
+  "upstreams": {
+    "jiexiang": {
+      "file": "lossless.js",
+      "name": "杰翔聚合音源",
+      "version": "2.4.9",
+      "license": "MIT",
+      "origin": "https://github.com/baiji6/molanyinyueyuan",
+      "source": "https://gitee.com/yygitee118/jiexiang-Music-Source/raw/main/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90.js",
+      "sha256": "8e090a6a712d35f93c59cae316137461970ed1ddf45a121a80cfb68f2b075e45",
+      "strong_at": "腾讯 tx 无损 FLAC"
+    },
+    "fish": {
+      "file": "fish.js",
+      "name": "fish_music",
+      "version": "1.10.0",
+      "author": "大鱼吃小鱼",
+      "source": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/fish/latest.js",
+      "sha256": "33c2a263934bf915f091f5c8d0ec5439e3a40b6274727f41f76bb5b806ec271b",
+      "strong_at": "网易 wy 无损 FLAC（跨源命中酷我音源，元数据校验一致）"
+    },
+    "xinglan": {
+      "file": "xinglan.js",
+      "name": "星澜聚合音源",
+      "version": "4.0.2",
+      "license": "MIT",
+      "source": "https://music.126413.xyz/xinglan/latest.js",
+      "sha256": "d186346cec8f813dc447bebcc4d5a29a5ad41f62c90102edb196d67cc870eaf2",
+      "strong_at": "腾讯 tx 无损 FLAC 备用链路"
+    }
   },
-  "sha256": "8e090a6a712d35f93c59cae316137461970ed1ddf45a121a80cfb68f2b075e45",
-  "platforms": ["tx", "wy", "kw", "kg", "mg"],
   "verification": {
     "date": "2026-12-22",
-    "tx_flac": "实测歌曲「窝囊的前半生 - 灿哥」返回真实 FLAC 文件（fLaC 文件头，39.4 MB，HTTP 206 可分段播放）",
-    "wy": "实测「平凡之路 - 朴树」返回可播放 126.net 链接",
-    "sandbox": "严格沙箱加载无异常，inited 正常发出，request handler 已注册"
+    "method": "严格沙箱加载 + 真实网络取链 + 音频头/元数据校验",
+    "tx_flac": "「窝囊的前半生 - 灿哥」：杰翔与星澜均返回真实 FLAC（fLaC 头，39400695 字节，HTTP 206）",
+    "wy_flac": "「平凡之路 - 朴树」：fish_music 返回酷我 64MB FLAC，TITLE/ARTIST 元数据核对一致",
+    "fish_tx": "fish_music 腾讯返回 4.3MB m4a 可播链接（非无损，作兜底）",
+    "rejected": {
+      "changqing": "注册源为空，无法取链",
+      "feichangdao": "注册成功但所有后端均失败",
+      "helloworld": "注册成功但所有 API 均失败/超时",
+      "xinghai": "腾讯上游 503、网易 GD 接口无音频",
+      "kulao": "依赖 175.27.166.236，实测 302 到空地址后 404",
+      "qdy": "同裤佬，返回地址实测 404",
+      "huibq": "上游域名解析失败",
+      "yuningxi": "腾讯/网易均无可用地址"
+    }
   },
-  "note": "v1.x 聚合源与 v2.x 自写直连源均已证实失效：v2.1 使用的 vkeys geturl 接口当前整体返回 503，QQ 官方 vkey 对付费歌曲返回空 purl。v3.0 直接采用社区持续维护且实测可用的版本。"
+  "note": "v1.x 聚合源与 v2.x 自写直连源均已证实失效。v3.1 不再依赖单一源，三条独立链路同时提供。"
 }
