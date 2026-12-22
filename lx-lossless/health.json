@@ -1,14 +1,16 @@
 {
-  "checked_at": 1766320000000,
+  "checked_at": 1797901772350,
   "source": "v2.0-direct",
   "checks": {
-    "tx_vkeys": { "ok": true, "http": "200" },
-    "wy_outer": { "ok": true, "http": "302" }
+    "tx_vkeys": {
+      "ok": true,
+      "http": "200"
+    },
+    "wy_outer": {
+      "ok": true,
+      "http": "302"
+    }
   },
   "all_ok": true,
-  "note": "全部接口正常",
-  "verified_links": {
-    "tx": "HTTP 206 audio/mpeg 实测可播",
-    "wy": "HTTP 206 audio/mpeg 实测可播"
-  }
+  "note": "全部接口正常"
 }
