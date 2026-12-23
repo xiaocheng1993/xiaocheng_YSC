@@ -1,6 +1,6 @@
 {
-  "checked_at": 1797982707058,
-  "checked_date": "2026-12-22",
+  "checked_at": 1798069055031,
+  "checked_date": "2026-12-23",
   "source": "v4.0-merged",
   "sources": {
     "jiexiang": {
@@ -36,6 +36,6 @@
   "merged": {
     "ok": true,
     "size": 779571,
-    "sha256": "87c2810b2a87a9cb9278e17ce52464ef98e2e06a7686a9e7be53991fe8a0d03d"
+    "sha256": "20ee086bfdc162c64a9c8830b6b79b638775ccfaba34e984b0788430be3e8733"
   }
 }
