@@ -2,7 +2,7 @@
  * @name 犬子无损聚合 v4.0
  * @description 将星澜、杰翔、fish_music 三条实测可用音源合并为单一入口；按平台自动选择能出链的后端，优先无损。
  * @version 4.0.0
- * @build 2026-12-23
+ * @build 2026-12-24
  * @homepage https://github.com/xiaocheng1993/xiaocheng_YSC/tree/main/lx-lossless
  */
 
