@@ -1,7 +1,7 @@
 {
   "version": "v4.0",
-  "generated_at": 1798154414375,
-  "buildDate": "2026-12-24",
+  "generated_at": 1798240577439,
+  "buildDate": "2026-12-25",
   "type": "merged-source",
   "description": "把星澜、杰翔、fish_music 三条实测可用音源合并为单一入口 lossless.js。内部代理转发，对外只注册一个「犬子无损聚合」源；播放时按平台优先级瀑布式分发，无损请求优先采用带 FLAC 特征的直链。",
   "entry": {
