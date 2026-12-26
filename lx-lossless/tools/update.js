@@ -1,5 +1,5 @@
 'use strict'
-// 每日维护 v4.0：同步三条上游音源原件到 sources/，再合并生成单一 lossless.js。
+// 每日维护 v4.0.1：同步三条上游音源原件到 sources/，再合并生成单一 lossless.js。
 // 只有结构校验通过的新版本才会覆盖；任一源失败不影响其他源，合并器沿用上一版原件。
 const fs = require('fs')
 const path = require('path')
@@ -73,7 +73,8 @@ async function fetchOne(t) {
         const err = validate(code, t)
         fs.unlinkSync(tmp)
         if (!err) return { ok: true, code, url }
-        return { ok: false, err: err, url }
+        // 校验不过继续试下一个镜像，不要首个地址返回坏内容就放弃
+        console.log(t.name + ' 校验失败：' + err + '，试下一个镜像')
       } catch (e) {
         try { fs.unlinkSync(tmp) } catch (_) {}
         return { ok: false, err: e.message, url }
@@ -126,6 +127,22 @@ async function main() {
     const merged = fs.readFileSync(path.join(ROOT, 'lossless.js'), 'utf8')
     if (!/犬子无损聚合/.test(merged) || merged.length < 100000) throw new Error('合并产物校验失败')
     health.merged = { ok: true, size: Buffer.byteLength(merged), sha256: crypto.createHash('sha256').update(merged).digest('hex') }
+    // manifest 入口信息与产物同步（旧版只更新 upstreams，entry 的 sha/size 一直是旧的）
+    const vm = merged.match(/@version\s+v?([\d.]+)/)
+    const nm = merged.match(/@name\s+(.+)/)
+    manifest.entry = Object.assign({}, manifest.entry, {
+      file: 'lossless.js',
+      name: nm ? nm[1].trim() : manifest.entry.name,
+      version: vm ? vm[1] : manifest.entry.version,
+      sha256: health.merged.sha256,
+      size: health.merged.size
+    })
+    // 根目录单源副本与 sources/ 原件同步，避免导入旧 fish.js/xinglan.js 的人拿到过期版
+    for (const t of TARGETS) {
+      const src = path.join(ROOT, t.file)
+      const dst = path.join(ROOT, path.basename(t.file))
+      if (fs.existsSync(src)) fs.copyFileSync(src, dst)
+    }
     console.log('合并完成 sha256=' + health.merged.sha256.slice(0, 12))
   } catch (e) {
     health.merged = { ok: false, error: e.message }
@@ -133,7 +150,7 @@ async function main() {
     console.log('合并失败：' + e.message + '（保留上一版 lossless.js）')
   }
 
-  manifest.version = 'v4.0'
+  manifest.version = 'v4.0.1'
   manifest.generated_at = Date.now()
   manifest.buildDate = new Date().toISOString().slice(0, 10)
   fs.writeFileSync(path.join(ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')

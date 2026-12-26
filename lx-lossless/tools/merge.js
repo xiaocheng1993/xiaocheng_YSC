@@ -1,7 +1,9 @@
 'use strict'
 // 把多条实测可用的社区音源合并为一个统一的洛雪自定义音源。
-// 原理：每条源用自己的 IIFE 包裹，执行期间把 globalThis.lx 临时换成代理，
+// 原理：每条源用自己的 IIFE 包裹，把代码里的 globalThis.lx 文本替换成本地代理变量，
 // 代理拦截 send(inited) 与 on(request)，最后统一对外注册一个源；
+// 注意：洛雪/梁音 QuickJS 沙箱会冻结 globalThis（lx 不可写），
+// 旧版给 globalThis.lx 赋值静默失败，三条源直接抢注 inited、合并槽位全空，取链必失效。
 // 播放请求按平台优先级分发给内部各源的 handler，取第一个合规直链。
 const fs = require('fs')
 const path = require('path')
@@ -9,8 +11,8 @@ const path = require('path')
 const ROOT = path.resolve(__dirname, '..')
 const DANGER = /shutdown|process\.exit|child_process|require\(['"]fs['"]\)|new Function|eval\(/
 
-const VERSION = '4.0.0'
-const DISPLAY_NAME = '犬子无损聚合 v4.0'
+const VERSION = '4.0.1'
+const DISPLAY_NAME = '犬子无损聚合 v4.0.1'
 
 // 顺序即优先级：越靠前越优先尝试
 const SOURCES = [
@@ -54,6 +56,7 @@ function buildHeader() {
  * @version ${VERSION}
  * @build ${d}
  * @homepage https://github.com/xiaocheng1993/xiaocheng_YSC/tree/main/lx-lossless
+ * @updateUrl https://raw.githubusercontent.com/xiaocheng1993/xiaocheng_YSC/main/lx-lossless/lossless.js
  */
 `
 }
@@ -83,9 +86,12 @@ function buildBoot() {
     p.request = function () { return __lxReal.request.apply(__lxReal, arguments) }
     p.on = function (ev, h) {
       if (ev === __lxE.request || ev === 'request') slot.handler = h
+      return Promise.resolve()
     }
     p.send = function (ev, d) {
       if (ev === __lxE.inited || ev === 'inited') slot.sources = d && d.sources
+      // updateAlert 等内部事件吞掉，不让三条源抢着弹窗/抢注
+      return Promise.resolve()
     }
     return p
   }
@@ -109,18 +115,87 @@ function buildBoot() {
 
 function buildSourceBlock(s, code) {
   const slotVar = '__lxSlot_' + s.key
+  const proxyVar = '__lxProxy_' + s.key
+  // 沙箱冻结 globalThis，不能赋值换 lx；把源代码访问 lx 的写法文本替换成本地代理变量。
+  // 三条上游都只用 globalThis.lx / globalThis['lx'] 解构取 EVENT_NAMES/request/on/send/utils。
+  const replaced = code
+    .replace(/globalThis\s*\.\s*lx\b/g, proxyVar)
+    .replace(/globalThis\s*\[\s*(['"])lx\1\s*\]/g, proxyVar)
+  if (replaced === code) throw new Error(s.label + ' 未找到 globalThis.lx 访问，合并方式失效，拒绝生成')
+  if (/globalThis\s*(?:\.\s*lx\b|\[\s*['"]lx['"]\s*\])/.test(replaced)) {
+    throw new Error(s.label + ' 仍残留 globalThis.lx 访问，拒绝生成')
+  }
   return `
   var ${slotVar} = __lxSlot(${JSON.stringify(s.key)}, ${JSON.stringify(s.label)}, ${s.priority})
-  ;(function () {
-    var __lxPrev = globalThis.lx
-    globalThis.lx = __lxProxy(${slotVar})
-    try {
-${code}
-    } finally {
-      globalThis.lx = __lxPrev
-    }
-  })()
+  ;(function (${proxyVar}) {
+${replaced}
+  })(__lxProxy(${slotVar}))
 `
+}
+
+// 生成前在「冻结 globalThis」沙箱里真加载一遍（复刻洛雪/梁音 QuickJS preload：
+// lx 不可写、send(inited) 只能成功一次）。旧合并法在这里会 4 次抢注、槽位全空；
+// 校验不过直接抛错、不写文件，保住上一版可用产物。
+function verifyFrozen(out) {
+  const vm = require('vm')
+  const crypto = require('crypto')
+  let handler = null
+  let inited = null
+  let initedCount = 0
+  const lx = {
+    EVENT_NAMES: { request: 'request', inited: 'inited', updateAlert: 'updateAlert' },
+    request: function (url, options, cb) {
+      if (typeof options === 'function') { cb = options }
+      if (cb) cb(new Error('verify: no network'), null, null)
+      return function () {}
+    },
+    send: function (ev, data) {
+      return new Promise(function (resolve, reject) {
+        if (ev === 'inited') {
+          initedCount++
+          if (inited) return reject(new Error('Script is inited'))
+          inited = data
+        }
+        resolve()
+      })
+    },
+    on: function (ev, h) {
+      if (ev === 'request') handler = h
+      return Promise.resolve()
+    },
+    utils: {
+      crypto: {
+        md5: function (str) { return crypto.createHash('md5').update(encodeURIComponent(String(str))).digest('hex') },
+        aesEncrypt: function () { throw new Error('verify stub') },
+        rsaEncrypt: function () { throw new Error('verify stub') },
+        randomBytes: function (n) { return crypto.randomBytes(n) }
+      },
+      buffer: {
+        from: function (i, e) { return Buffer.from(i, e) },
+        bufToString: function (b, f) { return Buffer.from(b).toString(f || 'utf8') }
+      }
+    },
+    currentScriptInfo: { name: DISPLAY_NAME, version: VERSION, rawScript: '' },
+    version: '2.0.0',
+    env: 'mobile'
+  }
+  const sandbox = {
+    console,
+    setTimeout: function (fn, ms) { const t = setTimeout(fn, ms); if (t.unref) t.unref(); return t },
+    clearTimeout,
+    setInterval: function () { return 0 },
+    clearInterval: function () {}
+  }
+  sandbox.globalThis = sandbox
+  Object.defineProperty(sandbox, 'lx', { value: lx, writable: false, configurable: false, enumerable: true })
+  Object.freeze(lx)
+  vm.runInNewContext(out, sandbox, { timeout: 15000, filename: 'lossless.js' })
+  if (initedCount !== 1) throw new Error('冻结沙箱校验失败：inited 次数=' + initedCount + '（应为 1）')
+  if (!inited || !inited.sources || !Object.keys(inited.sources).length) {
+    throw new Error('冻结沙箱校验失败：未注册任何平台')
+  }
+  if (typeof handler !== 'function') throw new Error('冻结沙箱校验失败：未注册 request handler')
+  console.log('VERIFY frozen-sandbox ok platforms=' + Object.keys(inited.sources).join(','))
 }
 
 function buildTail() {
@@ -232,6 +307,7 @@ function main() {
   })
   out += buildTail()
   if (DANGER.test(out)) throw new Error('合并结果安全扫描发现危险调用')
+  verifyFrozen(out)
   const dest = path.join(ROOT, 'lossless.js')
   fs.writeFileSync(dest, out)
   console.log('MERGED ' + dest + ' bytes=' + Buffer.byteLength(out) + ' version=' + VERSION)

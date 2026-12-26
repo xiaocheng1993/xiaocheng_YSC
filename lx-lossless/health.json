@@ -32,10 +32,10 @@
     }
   },
   "all_ok": true,
-  "note": "三条音源已同步并合并为单一入口",
+  "note": "三条音源已同步并合并为单一入口（v4.0.1 修复冻结沙箱下合并失效）",
   "merged": {
     "ok": true,
-    "size": 851890,
-    "sha256": "4c7a705f093fef47b1838be2948a06a05a8b711bd31b0b676d6afc640b7fe375"
+    "size": 851854,
+    "sha256": "86a5ad32476705a74728911b8ddd2a1ea5206c7ec982e4b78b223a9b17cedebd"
   }
 }

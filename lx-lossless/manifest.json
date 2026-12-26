@@ -1,15 +1,15 @@
 {
-  "version": "v4.0",
+  "version": "v4.0.1",
   "generated_at": 1798324485305,
   "buildDate": "2026-12-26",
   "type": "merged-source",
   "description": "把星澜、杰翔、fish_music 三条实测可用音源合并为单一入口 lossless.js。内部代理转发，对外只注册一个「犬子无损聚合」源；播放时按平台优先级瀑布式分发，无损请求优先采用带 FLAC 特征的直链。",
   "entry": {
     "file": "lossless.js",
-    "name": "犬子无损聚合 v4.0",
-    "version": "4.0.0",
-    "sha256": "87c2810b2a87a9cb9278e17ce52464ef98e2e06a7686a9e7be53991fe8a0d03d",
-    "size": 779571,
+    "name": "犬子无损聚合 v4.0.1",
+    "version": "4.0.1",
+    "sha256": "86a5ad32476705a74728911b8ddd2a1ea5206c7ec982e4b78b223a9b17cedebd",
+    "size": 851854,
     "platforms": [
       "tx",
       "wy",
@@ -90,5 +90,5 @@
     "wy_128k": "网易 128k → *.aac 链接，正常",
     "safety": "无 shutdown / process.exit / child_process / require('fs') / new Function / eval 调用"
   },
-  "note": "v1.x 聚合源与 v2.x 自写直连源均已证实失效。v3.x 为三条独立源；v4.0 起合并为单一入口，用户只需导入一个地址。"
+  "note": "v4.0 合并版因沙箱冻结 globalThis 导致代理失效、取链全灭；v4.0.1 改文本替换本地代理变量并加冻结沙箱校验。"
 }
