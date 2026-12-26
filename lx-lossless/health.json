@@ -1,6 +1,6 @@
 {
-  "checked_at": 1798240572539,
-  "checked_date": "2026-12-25",
+  "checked_at": 1798324479736,
+  "checked_date": "2026-12-26",
   "source": "v4.0-merged",
   "sources": {
     "jiexiang": {
@@ -15,10 +15,10 @@
     "fish": {
       "ok": true,
       "file": "sources/fish.js",
-      "changed": false,
-      "version": "1.10.0",
-      "size": 613744,
-      "sha256": "33c2a263934bf915f091f5c8d0ec5439e3a40b6274727f41f76bb5b806ec271b",
+      "changed": true,
+      "version": "1.10.1",
+      "size": 686049,
+      "sha256": "0324d943d4306937400567288608b03d892e7fad7d904fc83d86f86186d5b9af",
       "upstream": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/fish/latest.js"
     },
     "xinglan": {
@@ -35,7 +35,7 @@
   "note": "三条音源已同步并合并为单一入口",
   "merged": {
     "ok": true,
-    "size": 779571,
-    "sha256": "2f7861ee8a8ee165d34178526bcb242b91e451624a9ac9f05394c03c85d57718"
+    "size": 851890,
+    "sha256": "4c7a705f093fef47b1838be2948a06a05a8b711bd31b0b676d6afc640b7fe375"
   }
 }

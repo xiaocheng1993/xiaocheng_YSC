@@ -1,7 +1,7 @@
 {
   "version": "v4.0",
-  "generated_at": 1798240577439,
-  "buildDate": "2026-12-25",
+  "generated_at": 1798324485305,
+  "buildDate": "2026-12-26",
   "type": "merged-source",
   "description": "把星澜、杰翔、fish_music 三条实测可用音源合并为单一入口 lossless.js。内部代理转发，对外只注册一个「犬子无损聚合」源；播放时按平台优先级瀑布式分发，无损请求优先采用带 FLAC 特征的直链。",
   "entry": {
@@ -36,8 +36,8 @@
     "fish": {
       "file": "sources/fish.js",
       "name": "fish_music",
-      "version": "1.10.0",
-      "sha256": "33c2a263934bf915f091f5c8d0ec5439e3a40b6274727f41f76bb5b806ec271b",
+      "version": "1.10.1",
+      "sha256": "0324d943d4306937400567288608b03d892e7fad7d904fc83d86f86186d5b9af",
       "source": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/fish/latest.js"
     },
     "xinglan": {
