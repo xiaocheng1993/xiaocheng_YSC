@@ -4,31 +4,35 @@
 // 代理拦截 send(inited) 与 on(request)，最后统一对外注册一个源；
 // 注意：洛雪/梁音 QuickJS 沙箱会冻结 globalThis（lx 不可写），
 // 旧版给 globalThis.lx 赋值静默失败，三条源直接抢注 inited、合并槽位全空，取链必失效。
-// 播放请求按平台优先级分发给内部各源的 handler，取第一个合规直链。
+// 播放请求五条内部源同时并行竞速，按链接音质打分取最高档，低档只作保底等高档。
 const fs = require('fs')
 const path = require('path')
 
 const ROOT = path.resolve(__dirname, '..')
 const DANGER = /shutdown|process\.exit|child_process|require\(['"]fs['"]\)|new Function|eval\(/
 
-const VERSION = '4.0.1'
-const DISPLAY_NAME = '犬子无损聚合 v4.0.1'
+const VERSION = 'V.261227a' // 版本号：V. + 6位日期(YYMMDD) + abc 当日修订字母
+const DISPLAY_NAME = '三日不绝'
 
 // 顺序即优先级：越靠前越优先尝试
+// 主力 allinone（仓库音源整合，内部已多来源竞速）+ 最稳 4 条备份并行竞速。
+// 不再堆 17 条：野花/野草停更异常且混淆、HYW 远程代码执行、其余重复或失效，一并剔除。
 const SOURCES = [
-  { key: 'xinglan', file: 'sources/xinglan.js', label: '星澜', priority: 1 },
-  { key: 'jiexiang', file: 'sources/jiexiang.js', label: '杰翔', priority: 2 },
-  { key: 'fish', file: 'sources/fish.js', label: 'fish_music', priority: 3 }
+  { key: 'allinone', file: 'sources/allinone.js', label: '仓库音源整合', priority: 1 },
+  { key: 'xinglan', file: 'sources/xinglan.js', label: '星澜', priority: 2 },
+  { key: 'jiexiang', file: 'sources/jiexiang.js', label: '杰翔', priority: 3 },
+  { key: 'fish', file: 'sources/fish.js', label: 'fish_music', priority: 4 },
+  { key: 'qdy', file: 'sources/qdy.js', label: '全豆要', priority: 5 }
 ]
 
 // 平台 -> 优先尝试的内部源顺序（覆盖默认顺序）
 const PLATFORM_ORDER = {
-  tx: ['jiexiang', 'xinglan', 'fish'],
-  wy: ['fish', 'jiexiang', 'xinglan'],
-  kg: ['jiexiang', 'xinglan', 'fish'],
-  kw: ['jiexiang', 'xinglan', 'fish'],
-  mg: ['jiexiang', 'xinglan', 'fish'],
-  qs: ['jiexiang', 'xinglan', 'fish']
+  tx: ['allinone', 'jiexiang', 'xinglan', 'fish', 'qdy'],
+  wy: ['allinone', 'fish', 'jiexiang', 'xinglan', 'qdy'],
+  kg: ['allinone', 'jiexiang', 'xinglan', 'qdy', 'fish'],
+  kw: ['allinone', 'jiexiang', 'xinglan', 'fish', 'qdy'],
+  mg: ['allinone', 'jiexiang', 'xinglan', 'qdy', 'fish'],
+  qs: ['allinone', 'jiexiang', 'xinglan', 'fish', 'qdy']
 }
 
 const QUALITY_ORDER = ['128k', '320k', 'flac', 'flac24bit']
@@ -52,7 +56,7 @@ function buildHeader() {
   const d = new Date().toISOString().slice(0, 10)
   return `/*!
  * @name ${DISPLAY_NAME}
- * @description 将星澜、杰翔、fish_music 三条实测可用音源合并为单一入口；按平台自动选择能出链的后端，优先无损。
+ * @description 余音绕梁，三日不绝。allinone 主力 + 星澜、杰翔、fish_music、全豆要四条最稳备份并行竞速，按最高音质取链。
  * @version ${VERSION}
  * @build ${d}
  * @homepage https://github.com/xiaocheng1993/xiaocheng_YSC/tree/main/lx-lossless
@@ -90,7 +94,7 @@ function buildBoot() {
     }
     p.send = function (ev, d) {
       if (ev === __lxE.inited || ev === 'inited') slot.sources = d && d.sources
-      // updateAlert 等内部事件吞掉，不让三条源抢着弹窗/抢注
+      // updateAlert 等内部事件吞掉，不让内部源抢着弹窗/抢注
       return Promise.resolve()
     }
     return p
@@ -107,6 +111,47 @@ function buildBoot() {
       /flac|lossless|24bit|hi-?res|sq\\b|bitrate\\$?(?:900|1[0-9]{3}|2[0-9]{3}|3[0-9]{3})/i.test(url)
   }
 
+  // 链接音质打分：24bit=4 无损=3 320k=2 128k/未知可播=1
+  function __lxScore(url) {
+    if (!__lxValid(url)) return 0
+    var u = url.toLowerCase()
+    var isFlacFile = /\\.(flac|ape|wav)(\\?|&|$)/.test(u)
+    // 代理接口写着 level=lossless 却 type=mp3 的是假无损（实测重定向为空），不许抢跑
+    if (!isFlacFile && /(?:type|format)=mp3|\\.mp3(\\?|&|$)/.test(u)) return 2
+    if (isFlacFile && /24bit|hi-?res|master|bitrate\\$?(?:2[0-9]{3}|3[0-9]{3})/.test(u)) return 4
+    if (isFlacFile || /bitrate\\$?(?:900|1[0-9]{3}|2[0-9]{3})/.test(u)) return 3
+    if (/\\.(m4a|aac|ogg)(\\?|&|$)/.test(u) || /320k|bitrate\\$?320/.test(u)) return 2
+    // 看不出格式的代理链只作保底，等真无损直链
+    return 1
+  }
+  function __lxWantScore(type) {
+    if (type === 'flac24bit') return 4
+    if (type === 'flac') return 3
+    if (type === '320k') return 2
+    return 1
+  }
+  // 某源只声明到 flac 时，要 24bit 就按 flac 问它，避免直接报错丢一条竞速
+  function __lxParamsFor(slot, plat, params) {
+    var type = params && params.info && params.info.type
+    var declared = slot.sources && slot.sources[plat] && slot.sources[plat].qualitys
+    if (!type || !declared || !declared.length) return params
+    if (declared.indexOf(type) >= 0) return params
+    var want = __lxQualityOrder.indexOf(type)
+    var best = null
+    declared.forEach(function (q) {
+      var i = __lxQualityOrder.indexOf(q)
+      if (i >= 0 && i <= want && (!best || i > __lxQualityOrder.indexOf(best))) best = q
+    })
+    if (!best) best = declared[0]
+    var info = {}
+    for (var k in params.info) info[k] = params.info[k]
+    info.type = best
+    var out = {}
+    for (var k2 in params) out[k2] = params[k2]
+    out.info = info
+    return out
+  }
+
   function __lxTimeout(ms) {
     return new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')) }, ms) })
   }
@@ -117,7 +162,7 @@ function buildSourceBlock(s, code) {
   const slotVar = '__lxSlot_' + s.key
   const proxyVar = '__lxProxy_' + s.key
   // 沙箱冻结 globalThis，不能赋值换 lx；把源代码访问 lx 的写法文本替换成本地代理变量。
-  // 三条上游都只用 globalThis.lx / globalThis['lx'] 解构取 EVENT_NAMES/request/on/send/utils。
+  // 各上游都只用 globalThis.lx / globalThis['lx'] 解构取 EVENT_NAMES/request/on/send/utils。
   const replaced = code
     .replace(/globalThis\s*\.\s*lx\b/g, proxyVar)
     .replace(/globalThis\s*\[\s*(['"])lx\1\s*\]/g, proxyVar)
@@ -235,65 +280,67 @@ function buildTail() {
     sources: __lxMerged
   })
 
-  // ---- 统一请求入口：按平台优先级瀑布式分发，谁先出合规链用谁 ----
+  // ---- 统一请求入口：五条同时并行竞速，按最高音质取链 ----
   __lxReal.on(__lxE.request, function (params) {
     var plat = params && params.source
-    var order = __lxOrder[plat] || ['xinglan', 'jiexiang', 'fish']
+    var order = __lxOrder[plat] || ['allinone', 'xinglan', 'jiexiang', 'fish', 'qdy']
     var chain = order.map(function (k) {
       return __lxSlots.filter(function (s) { return s.key === k })[0]
     }).filter(Boolean)
     __lxSlots.forEach(function (s) {
       if (chain.indexOf(s) < 0) chain.push(s)
     })
-
-    var wantLossless = params && params.info && /^(flac|flac24bit)$/.test(params.info.type || '')
+    chain = chain.filter(function (s) {
+      return s.handler && !(s.sources && !s.sources[plat])
+    })
+    var want = __lxWantScore(params && params.info && params.info.type)
 
     return new Promise(function (resolve) {
       var settled = false
-      var fallbackUrl = null       // 可播放但非无损的结果，留作保底
-      var fallbackTimer = null
+      var bestUrl = null
+      var bestScore = 0
+      var pending = chain.length
       var timers = []
+      var graceTimer = null
 
       function finish(url) {
         if (settled) return
         settled = true
         timers.forEach(clearTimeout)
-        if (fallbackTimer) clearTimeout(fallbackTimer)
+        if (graceTimer) clearTimeout(graceTimer)
         resolve(url)
       }
+      function doneOne() {
+        pending--
+        if (pending <= 0) finish(bestUrl || undefined)
+      }
+      if (!pending) { finish(undefined); return }
 
-      chain.forEach(function (s, i) {
-        if (!s.handler) return
-        if (s.sources && !s.sources[plat]) return
-        // 瀑布式：第 1 个立即，后续每级延迟 2.5 秒，避免慢源拖垮整体
-        var delay = i === 0 ? 0 : i * 2500
-        var t = setTimeout(function () {
-          if (settled) return
-          var r
-          try { r = s.handler(params) } catch (e) { return }
-          Promise.resolve(r).then(function (url) {
-            if (settled || !__lxValid(url)) return
-            if (!wantLossless || __lxIsLossless(url)) {
-              // 不需要无损，或识别出无损特征 → 立即采用
-              finish(url)
-            } else if (!fallbackUrl) {
-              // 可播但看不出无损 → 记为保底，继续等后续源
-              fallbackUrl = url
-              if (!fallbackTimer) {
-                fallbackTimer = setTimeout(function () {
-                  if (!settled && fallbackUrl) finish(fallbackUrl)
-                }, 6000)
-              }
-            }
-          }).catch(function () {})
-        }, delay)
+      chain.forEach(function (s) {
+        var r
+        try { r = s.handler(__lxParamsFor(s, plat, params)) } catch (e) { doneOne(); return }
+        // 单条 15 秒封顶，慢源不拖整体
+        var timedOut = false
+        var t = setTimeout(function () { timedOut = true; doneOne() }, 15000)
         timers.push(t)
+        Promise.resolve(r).then(function (url) {
+          if (timedOut || settled) return
+          clearTimeout(t)
+          var score = __lxScore(url)
+          if (score > bestScore) { bestScore = score; bestUrl = url }
+          if (bestScore >= want) { finish(bestUrl); return }
+          // 已有低档保底：再给高档 4 秒宽限，到了就用保底不干等
+          if (bestUrl && !graceTimer) {
+            graceTimer = setTimeout(function () { finish(bestUrl || undefined) }, want >= 4 && bestScore >= 3 ? 3000 : want >= 3 ? 7000 : 2500)
+          }
+          doneOne()
+        }).catch(function () {
+          if (timedOut || settled) return
+          clearTimeout(t)
+          doneOne()
+        })
       })
-      // 全部超时：有保底用保底，否则空手
-      var guard = setTimeout(function () {
-        finish(fallbackUrl || undefined)
-      }, 30000)
-      timers.push(guard)
+      timers.push(setTimeout(function () { finish(bestUrl || undefined) }, 16000))
     })
   })
 })()

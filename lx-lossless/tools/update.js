@@ -1,5 +1,5 @@
 'use strict'
-// 每日维护 v4.0.1：同步三条上游音源原件到 sources/，再合并生成单一 lossless.js。
+// 每日维护「三日不绝」（版本 V.+6位日期+abc，如 V.261227a）：同步 allinone 主力 + 四条最稳备份到 sources/，再合并生成单一 lossless.js。
 // 只有结构校验通过的新版本才会覆盖；任一源失败不影响其他源，合并器沿用上一版原件。
 const fs = require('fs')
 const path = require('path')
@@ -12,21 +12,29 @@ const DANGER = /shutdown|process\.exit|child_process|require\(['"]fs['"]\)|new F
 
 const TARGETS = [
   {
-    file: 'sources/jiexiang.js',
-    key: 'jiexiang',
-    name: '杰翔聚合音源',
-    min: 20000,
-    marker: '杰翔聚合音源',
+    file: 'sources/allinone.js', key: 'allinone', name: '仓库音源整合', min: 20000, marker: '仓库音源整合',
     urls: [
-      'https://gitee.com/yygitee118/jiexiang-Music-Source/raw/main/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90.js'
+      'https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/allinone/latest.js',
+      'https://raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js'
     ]
   },
   {
-    file: 'sources/fish.js',
-    key: 'fish',
-    name: 'fish_music',
-    min: 100000,
-    marker: 'fish_music',
+    file: 'sources/xinglan.js', key: 'xinglan', name: '星澜聚合音源', min: 20000, marker: '星澜聚合音源',
+    urls: [
+      'https://music.126413.xyz/xinglan/latest.js',
+      'https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinglan/latest.js',
+      'https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js'
+    ]
+  },
+  {
+    file: 'sources/jiexiang.js', key: 'jiexiang', name: '杰翔聚合音源', min: 20000, marker: '杰翔聚合音源',
+    urls: [
+      'https://gitee.com/yygitee118/jiexiang-Music-Source/raw/main/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90.js',
+      'https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/jiexiang/latest.js'
+    ]
+  },
+  {
+    file: 'sources/fish.js', key: 'fish', name: 'fish_music', min: 100000, marker: 'fish_music',
     urls: [
       'https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/fish/latest.js',
       'https://music.126413.xyz/fish/latest.js',
@@ -34,15 +42,10 @@ const TARGETS = [
     ]
   },
   {
-    file: 'sources/xinglan.js',
-    key: 'xinglan',
-    name: '星澜聚合音源',
-    min: 20000,
-    marker: '星澜聚合音源',
+    file: 'sources/qdy.js', key: 'qdy', name: '全豆要', min: 10000, marker: '全豆要',
     urls: [
-      'https://music.126413.xyz/xinglan/latest.js',
-      'https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/xinglan/latest.js',
-      'https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js'
+      'https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/qdy/latest.js',
+      'https://raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js'
     ]
   }
 ]
@@ -89,7 +92,7 @@ async function main() {
   const health = {
     checked_at: Date.now(),
     checked_date: new Date().toISOString().slice(0, 10),
-    source: 'v4.0-merged',
+    source: 'V.261227a-merged',
     sources: {},
     all_ok: true,
     note: ''
@@ -125,10 +128,10 @@ async function main() {
   try {
     cp.execFileSync(process.execPath, [path.join(__dirname, 'merge.js')], { cwd: ROOT, encoding: 'utf8' })
     const merged = fs.readFileSync(path.join(ROOT, 'lossless.js'), 'utf8')
-    if (!/犬子无损聚合/.test(merged) || merged.length < 100000) throw new Error('合并产物校验失败')
+    if (!/三日不绝/.test(merged) || merged.length < 100000) throw new Error('合并产物校验失败')
     health.merged = { ok: true, size: Buffer.byteLength(merged), sha256: crypto.createHash('sha256').update(merged).digest('hex') }
     // manifest 入口信息与产物同步（旧版只更新 upstreams，entry 的 sha/size 一直是旧的）
-    const vm = merged.match(/@version\s+v?([\d.]+)/)
+    const vm = merged.match(/@version\s+(V\.\d{6}[a-z]|v?[\d.]+)/)
     const nm = merged.match(/@name\s+(.+)/)
     manifest.entry = Object.assign({}, manifest.entry, {
       file: 'lossless.js',
@@ -139,9 +142,8 @@ async function main() {
     })
     // 根目录单源副本与 sources/ 原件同步，避免导入旧 fish.js/xinglan.js 的人拿到过期版
     for (const t of TARGETS) {
-      const src = path.join(ROOT, t.file)
       const dst = path.join(ROOT, path.basename(t.file))
-      if (fs.existsSync(src)) fs.copyFileSync(src, dst)
+      if (fs.existsSync(dst)) fs.copyFileSync(path.join(ROOT, t.file), dst)
     }
     console.log('合并完成 sha256=' + health.merged.sha256.slice(0, 12))
   } catch (e) {
@@ -150,11 +152,13 @@ async function main() {
     console.log('合并失败：' + e.message + '（保留上一版 lossless.js）')
   }
 
-  manifest.version = 'v4.0.1'
+  manifest.version = 'V.261227a'
+  manifest.description = '三日不绝：allinone 主力 + 星澜、杰翔、fish_music、全豆要四条最稳备份，五条并行竞速按最高音质取链。'
+  manifest.routing = { mode: 'parallel-race', note: '五条同时请求，链接按 24bit>无损>320k>128k 打分，达到请求档立即采用，低档保底宽限 7 秒' }
   manifest.generated_at = Date.now()
   manifest.buildDate = new Date().toISOString().slice(0, 10)
   fs.writeFileSync(path.join(ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
-  health.note = health.all_ok ? '三条音源已同步并合并为单一入口' : '部分环节失败，已保留上一版可用文件'
+  health.note = health.all_ok ? '五条音源（allinone 主力+四备份）已同步并合并为三日不绝' : '部分环节失败，已保留上一版可用文件'
   fs.writeFileSync(path.join(ROOT, 'health.json'), JSON.stringify(health, null, 2) + '\n')
   return health
 }

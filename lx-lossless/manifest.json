@@ -1,15 +1,15 @@
 {
-  "version": "v4.0.1",
-  "generated_at": 1798324485305,
+  "version": "V.261227a",
+  "generated_at": 1798329539861,
   "buildDate": "2026-12-26",
   "type": "merged-source",
-  "description": "把星澜、杰翔、fish_music 三条实测可用音源合并为单一入口 lossless.js。内部代理转发，对外只注册一个「犬子无损聚合」源；播放时按平台优先级瀑布式分发，无损请求优先采用带 FLAC 特征的直链。",
+  "description": "三日不绝：allinone 主力 + 星澜、杰翔、fish_music、全豆要四条最稳备份，五条并行竞速按最高音质取链。",
   "entry": {
     "file": "lossless.js",
-    "name": "犬子无损聚合 v4.0.1",
-    "version": "4.0.1",
-    "sha256": "86a5ad32476705a74728911b8ddd2a1ea5206c7ec982e4b78b223a9b17cedebd",
-    "size": 851854,
+    "name": "三日不绝",
+    "version": "V.261227a",
+    "sha256": "7cdba6640cfa99f82f9fb37307e681db94745a73d6a5528a51bb57c7628526cf",
+    "size": 940016,
     "platforms": [
       "tx",
       "wy",
@@ -26,6 +26,20 @@
     ]
   },
   "upstreams": {
+    "allinone": {
+      "file": "sources/allinone.js",
+      "name": "仓库音源整合",
+      "version": "1.0.0",
+      "sha256": "6a967cc7cdccf99c3b9f398a9926ac8fe0a484664c2cbca45918a550a3aa56cc",
+      "source": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/allinone/latest.js"
+    },
+    "xinglan": {
+      "file": "sources/xinglan.js",
+      "name": "星澜聚合音源",
+      "version": "4.0.2",
+      "sha256": "d186346cec8f813dc447bebcc4d5a29a5ad41f62c90102edb196d67cc870eaf2",
+      "source": "https://music.126413.xyz/xinglan/latest.js"
+    },
     "jiexiang": {
       "file": "sources/jiexiang.js",
       "name": "杰翔聚合音源",
@@ -40,45 +54,17 @@
       "sha256": "0324d943d4306937400567288608b03d892e7fad7d904fc83d86f86186d5b9af",
       "source": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/fish/latest.js"
     },
-    "xinglan": {
-      "file": "sources/xinglan.js",
-      "name": "星澜聚合音源",
-      "version": "4.0.2",
-      "sha256": "d186346cec8f813dc447bebcc4d5a29a5ad41f62c90102edb196d67cc870eaf2",
-      "source": "https://music.126413.xyz/xinglan/latest.js"
+    "qdy": {
+      "file": "sources/qdy.js",
+      "name": "全豆要",
+      "version": "9.7",
+      "sha256": "ee8470a3752be598b1215209b6f4ffd7fd53af67d54a8b458cebe110e5610911",
+      "source": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/qdy/latest.js"
     }
   },
   "routing": {
-    "tx": [
-      "jiexiang",
-      "xinglan",
-      "fish"
-    ],
-    "wy": [
-      "fish",
-      "jiexiang",
-      "xinglan"
-    ],
-    "kg": [
-      "jiexiang",
-      "xinglan",
-      "fish"
-    ],
-    "kw": [
-      "jiexiang",
-      "xinglan",
-      "fish"
-    ],
-    "mg": [
-      "jiexiang",
-      "xinglan",
-      "fish"
-    ],
-    "qs": [
-      "jiexiang",
-      "xinglan",
-      "fish"
-    ]
+    "mode": "parallel-race",
+    "note": "五条同时请求，链接按 24bit>无损>320k>128k 打分，达到请求档立即采用，低档保底宽限 7 秒"
   },
   "verification": {
     "date": "2026-12-22",

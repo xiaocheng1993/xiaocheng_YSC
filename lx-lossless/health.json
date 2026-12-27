@@ -1,8 +1,26 @@
 {
-  "checked_at": 1798324479736,
+  "checked_at": 1798329533299,
   "checked_date": "2026-12-26",
-  "source": "v4.0-merged",
+  "source": "V.261227a-merged",
   "sources": {
+    "allinone": {
+      "ok": true,
+      "file": "sources/allinone.js",
+      "changed": false,
+      "version": "1.0.0",
+      "size": 53666,
+      "sha256": "6a967cc7cdccf99c3b9f398a9926ac8fe0a484664c2cbca45918a550a3aa56cc",
+      "upstream": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/allinone/latest.js"
+    },
+    "xinglan": {
+      "ok": true,
+      "file": "sources/xinglan.js",
+      "changed": false,
+      "version": "4.0.2",
+      "size": 71469,
+      "sha256": "d186346cec8f813dc447bebcc4d5a29a5ad41f62c90102edb196d67cc870eaf2",
+      "upstream": "https://music.126413.xyz/xinglan/latest.js"
+    },
     "jiexiang": {
       "ok": true,
       "file": "sources/jiexiang.js",
@@ -15,27 +33,27 @@
     "fish": {
       "ok": true,
       "file": "sources/fish.js",
-      "changed": true,
+      "changed": false,
       "version": "1.10.1",
       "size": 686049,
       "sha256": "0324d943d4306937400567288608b03d892e7fad7d904fc83d86f86186d5b9af",
       "upstream": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/fish/latest.js"
     },
-    "xinglan": {
+    "qdy": {
       "ok": true,
-      "file": "sources/xinglan.js",
+      "file": "sources/qdy.js",
       "changed": false,
-      "version": "4.0.2",
-      "size": 71469,
-      "sha256": "d186346cec8f813dc447bebcc4d5a29a5ad41f62c90102edb196d67cc870eaf2",
-      "upstream": "https://music.126413.xyz/xinglan/latest.js"
+      "version": "9.7",
+      "size": 28441,
+      "sha256": "ee8470a3752be598b1215209b6f4ffd7fd53af67d54a8b458cebe110e5610911",
+      "upstream": "https://cdn.jsdelivr.net/gh/pdone/lx-music-source@main/qdy/latest.js"
     }
   },
   "all_ok": true,
-  "note": "三条音源已同步并合并为单一入口（v4.0.1 修复冻结沙箱下合并失效）",
+  "note": "五条音源（allinone 主力+四备份）已同步并合并为三日不绝",
   "merged": {
     "ok": true,
-    "size": 851854,
-    "sha256": "86a5ad32476705a74728911b8ddd2a1ea5206c7ec982e4b78b223a9b17cedebd"
+    "size": 940016,
+    "sha256": "7cdba6640cfa99f82f9fb37307e681db94745a73d6a5528a51bb57c7628526cf"
   }
 }
