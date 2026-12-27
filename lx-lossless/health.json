@@ -1,6 +1,6 @@
 {
-  "checked_at": 1798329533299,
-  "checked_date": "2026-12-26",
+  "checked_at": 1798411474844,
+  "checked_date": "2026-12-27",
   "source": "V.261227a-merged",
   "sources": {
     "allinone": {
@@ -54,6 +54,6 @@
   "merged": {
     "ok": true,
     "size": 940016,
-    "sha256": "7cdba6640cfa99f82f9fb37307e681db94745a73d6a5528a51bb57c7628526cf"
+    "sha256": "64fbd786824c50f0192f5140bb999ffbb16be3fa909795cf86bdef9fb1713ba8"
   }
 }
