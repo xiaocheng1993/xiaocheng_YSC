@@ -2,7 +2,7 @@
  * @name 三日不绝
  * @description 余音绕梁，三日不绝。allinone 主力 + 星澜、杰翔、fish_music、全豆要四条最稳备份并行竞速，按最高音质取链。
  * @version V.261227a
- * @build 2026-12-27
+ * @build 2026-12-29
  * @homepage https://github.com/xiaocheng1993/xiaocheng_YSC/tree/main/lx-lossless
  * @updateUrl https://raw.githubusercontent.com/xiaocheng1993/xiaocheng_YSC/main/lx-lossless/lossless.js
  */
