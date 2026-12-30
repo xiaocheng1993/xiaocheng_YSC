@@ -1,14 +1,14 @@
 {
   "version": "V.261227a",
-  "generated_at": 1798510094462,
-  "buildDate": "2026-12-29",
+  "generated_at": 1798588940581,
+  "buildDate": "2026-12-30",
   "type": "merged-source",
   "description": "三日不绝：allinone 主力 + 星澜、杰翔、fish_music、全豆要四条最稳备份，五条并行竞速按最高音质取链。",
   "entry": {
     "file": "lossless.js",
     "name": "三日不绝",
     "version": "V.261227a",
-    "sha256": "4333fe6bfd341a70853cfdb3854d8c2c7cce5fa2e40c1e22930617e244c59c76",
+    "sha256": "6a252ebad08005ad68ee4a8237816fc4bc382a2e847feea6e1696214e2e21011",
     "size": 940016,
     "platforms": [
       "tx",
