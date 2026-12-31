@@ -1,6 +1,6 @@
 {
-  "checked_at": 1798588935290,
-  "checked_date": "2026-12-30",
+  "checked_at": 1798676129984,
+  "checked_date": "2026-12-31",
   "source": "V.261227a-merged",
   "sources": {
     "allinone": {
@@ -24,10 +24,10 @@
     "jiexiang": {
       "ok": true,
       "file": "sources/jiexiang.js",
-      "changed": false,
-      "version": "2.4.9",
-      "size": 74948,
-      "sha256": "8e090a6a712d35f93c59cae316137461970ed1ddf45a121a80cfb68f2b075e45",
+      "changed": true,
+      "version": "2.5.0",
+      "size": 58327,
+      "sha256": "9357f80ee5ed2a6c0a7fe9f32cca40bd924ea30b11d1c20a85f08252506ec6fe",
       "upstream": "https://gitee.com/yygitee118/jiexiang-Music-Source/raw/main/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90.js"
     },
     "fish": {
@@ -53,7 +53,7 @@
   "note": "五条音源（allinone 主力+四备份）已同步并合并为三日不绝",
   "merged": {
     "ok": true,
-    "size": 940016,
-    "sha256": "6a252ebad08005ad68ee4a8237816fc4bc382a2e847feea6e1696214e2e21011"
+    "size": 919752,
+    "sha256": "58f99ebadb6dc0af8bd5f5daf7cce3b06b7ded602eefe6046a82c2a39e7da13b"
   }
 }

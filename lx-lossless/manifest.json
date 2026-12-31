@@ -1,15 +1,15 @@
 {
   "version": "V.261227a",
-  "generated_at": 1798588940581,
-  "buildDate": "2026-12-30",
+  "generated_at": 1798676135715,
+  "buildDate": "2026-12-31",
   "type": "merged-source",
   "description": "三日不绝：allinone 主力 + 星澜、杰翔、fish_music、全豆要四条最稳备份，五条并行竞速按最高音质取链。",
   "entry": {
     "file": "lossless.js",
     "name": "三日不绝",
     "version": "V.261227a",
-    "sha256": "6a252ebad08005ad68ee4a8237816fc4bc382a2e847feea6e1696214e2e21011",
-    "size": 940016,
+    "sha256": "58f99ebadb6dc0af8bd5f5daf7cce3b06b7ded602eefe6046a82c2a39e7da13b",
+    "size": 919752,
     "platforms": [
       "tx",
       "wy",
@@ -43,8 +43,8 @@
     "jiexiang": {
       "file": "sources/jiexiang.js",
       "name": "杰翔聚合音源",
-      "version": "2.4.9",
-      "sha256": "8e090a6a712d35f93c59cae316137461970ed1ddf45a121a80cfb68f2b075e45",
+      "version": "2.5.0",
+      "sha256": "9357f80ee5ed2a6c0a7fe9f32cca40bd924ea30b11d1c20a85f08252506ec6fe",
       "source": "https://gitee.com/yygitee118/jiexiang-Music-Source/raw/main/%E6%9D%B0%E7%BF%94%E9%9F%B3%E4%B9%90%E6%BA%90.js"
     },
     "fish": {
