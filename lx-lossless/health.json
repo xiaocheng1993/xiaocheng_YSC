@@ -1,5 +1,5 @@
 {
-  "checked_at": 1798676129984,
+  "checked_at": 1798761461923,
   "checked_date": "2026-12-31",
   "source": "V.261227a-merged",
   "sources": {
@@ -24,7 +24,7 @@
     "jiexiang": {
       "ok": true,
       "file": "sources/jiexiang.js",
-      "changed": true,
+      "changed": false,
       "version": "2.5.0",
       "size": 58327,
       "sha256": "9357f80ee5ed2a6c0a7fe9f32cca40bd924ea30b11d1c20a85f08252506ec6fe",
